@@ -1,0 +1,3934 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#00a87e" id="meta-theme-color">
+<meta name="description" content="Offline-ready daily food, macro, vitamin, and hydration tracker with 7-day trends.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="NourishLog">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" id="pwa-manifest-link" href="./manifest.json">
+<title>NourishLog — Daily Food &amp; Nutrition Tracker</title>
+<style>
+  :root {
+    --bg: #f1f3f6;
+    --bg-elevated: #ffffff;
+    --surface: #ffffff;
+    --surface-subtle: #f4f6f9;
+    --surface-hover: #edf1f5;
+    --border: #e4e8ee;
+    --border-strong: #d0d7e2;
+    --text: #141923;
+    --text-secondary: #525e70;
+    --text-muted: #8491a3;
+
+    /* Samsung Health-inspired vibrant wellness palette */
+    --emerald: #00a87e;
+    --emerald-light: #16c79a;
+    --emerald-soft: #e3f9f2;
+    --emerald-border: #b3ebd8;
+
+    --sky: #0ea5e9;
+    --sky-deep: #0284c7;
+    --sky-soft: #e6f5fe;
+    --sky-border: #bae6fd;
+
+    --indigo: #6366f1;
+    --violet: #7c3aed;
+    --indigo-soft: #eef0ff;
+    --indigo-border: #c7d2fe;
+
+    --amber: #f59e0b;
+    --orange: #f97316;
+    --amber-soft: #fff4e0;
+    --amber-border: #fde0a8;
+
+    --coral: #ef4444;
+    --rose: #e11d48;
+    --coral-soft: #ffecee;
+    --coral-border: #fecdd3;
+
+    --pink-soft: #fdf0f5;
+
+    --primary: var(--emerald);
+    --primary-hover: #008f6b;
+    --primary-soft: var(--emerald-soft);
+    --primary-border: var(--emerald-border);
+
+    --radius-xl: 24px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --radius-pill: 999px;
+
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
+    --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.16);
+    --shadow-nav: 0 10px 30px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.06);
+
+    --header-bg: rgba(241, 243, 246, 0.82);
+    --nav-bg: rgba(255, 255, 255, 0.92);
+    --track-bg: #ebeff4;
+    --chart-grid: #e8edf3;
+
+    --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0c1017;
+    --bg-elevated: #151b24;
+    --surface: #151b24;
+    --surface-subtle: #1c2430;
+    --surface-hover: #232c3b;
+    --border: #252e3c;
+    --border-strong: #354154;
+    --text: #f1f5f9;
+    --text-secondary: #a3b1c6;
+    --text-muted: #6f7f95;
+
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --emerald-border: rgba(16, 185, 129, 0.34);
+
+    --sky-soft: rgba(14, 165, 233, 0.14);
+    --sky-border: rgba(14, 165, 233, 0.34);
+
+    --indigo-soft: rgba(99, 102, 241, 0.16);
+    --indigo-border: rgba(99, 102, 241, 0.36);
+
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --amber-border: rgba(245, 158, 11, 0.34);
+
+    --coral-soft: rgba(239, 68, 68, 0.14);
+    --coral-border: rgba(239, 68, 68, 0.34);
+
+    --pink-soft: rgba(236, 72, 153, 0.14);
+
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.24);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.34);
+    --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.52);
+    --shadow-nav: 0 12px 34px rgba(0, 0, 0, 0.48);
+
+    --header-bg: rgba(12, 16, 23, 0.84);
+    --nav-bg: rgba(21, 27, 36, 0.94);
+    --track-bg: #222b38;
+    --chart-grid: #222b38;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.2s ease;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--emerald);
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--header-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, background-color 0.25s ease;
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  .brand-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #00a87e 0%, #0ea5e9 100%);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 12px rgba(0, 168, 126, 0.32);
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--nav-bg);
+    padding: 5px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nav-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: all 0.2s cubic-bezier(.4,0,.2,1);
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover {
+    color: var(--text);
+    background: var(--surface-subtle);
+  }
+
+  .nav-tab.active {
+    background: linear-gradient(135deg, var(--emerald) 0%, #0d9488 100%);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 168, 126, 0.28);
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-pill);
+    display: grid;
+    place-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.18s ease;
+  }
+
+  .theme-toggle:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    display: inline-grid;
+    place-items: center;
+    color: var(--text-secondary);
+    transition: all 0.15s ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--surface-subtle);
+    color: var(--text);
+  }
+
+  .icon-btn.bordered {
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  /* Floating Mobile Pill Navigation */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    width: calc(100% - 28px);
+    max-width: 420px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 6px;
+    justify-content: space-between;
+    box-shadow: var(--shadow-nav);
+  }
+
+  .mobile-nav .nav-tab {
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.69rem;
+    padding: 8px 6px;
+    flex: 1;
+    border-radius: 22px;
+  }
+
+  .mobile-nav .nav-tab.active {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    box-shadow: none;
+  }
+
+  [data-theme="dark"] .mobile-nav .nav-tab.active {
+    color: var(--emerald-light);
+  }
+
+  /* Main Container */
+  .main-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px 56px;
+  }
+
+  .view {
+    display: none;
+    animation: fadeUp 0.24s ease;
+  }
+
+  .view.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card + .card { margin-top: 16px; }
+
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+  }
+
+  /* Date bar */
+  .date-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .date-label-pretty {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  .date-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 4px 6px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .date-input {
+    border: none;
+    background: transparent;
+    padding: 6px 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text);
+    cursor: pointer;
+    border-radius: var(--radius-pill);
+  }
+
+  .date-input:hover { background: var(--surface-subtle); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--emerald) 0%, #0d9488 100%);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 168, 126, 0.28);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+
+  .btn-secondary:hover { background: var(--surface-subtle); }
+
+  .btn-soft {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
+  [data-theme="dark"] .btn-soft { color: var(--emerald-light); }
+  .btn-soft:hover { filter: brightness(0.96); }
+
+  .btn-sky {
+    background: var(--sky-soft);
+    color: var(--sky-deep);
+  }
+  [data-theme="dark"] .btn-sky { color: var(--sky); }
+
+  .btn-danger-soft {
+    background: var(--coral-soft);
+    color: var(--coral);
+  }
+  .btn-danger-soft:hover { filter: brightness(0.96); }
+
+  .btn-sm {
+    padding: 6px 13px;
+    font-size: 0.8rem;
+  }
+
+  .circle-add-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-pill);
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    display: grid;
+    place-items: center;
+    transition: all 0.16s ease;
+    flex-shrink: 0;
+  }
+  .circle-add-btn:hover {
+    background: var(--emerald);
+    color: #fff;
+    transform: scale(1.06);
+  }
+  [data-theme="dark"] .circle-add-btn { color: var(--emerald-light); }
+  [data-theme="dark"] .circle-add-btn:hover { color: #fff; }
+
+  /* Status Pills */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .status-pill.good { background: var(--emerald-soft); color: var(--emerald); }
+  [data-theme="dark"] .status-pill.good { color: var(--emerald-light); }
+  .status-pill.warn { background: var(--amber-soft); color: #b45309; }
+  [data-theme="dark"] .status-pill.warn { color: #fbbf24; }
+  .status-pill.over { background: var(--coral-soft); color: var(--rose); }
+  [data-theme="dark"] .status-pill.over { color: #fb7185; }
+  .status-pill.water { background: var(--sky-soft); color: var(--sky-deep); }
+  [data-theme="dark"] .status-pill.water { color: #38bdf8; }
+  .status-pill.indigo { background: var(--indigo-soft); color: var(--indigo); }
+  [data-theme="dark"] .status-pill.indigo { color: #a5b4fc; }
+
+  /* Sample Banner */
+  .sample-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: var(--indigo-soft);
+    border: 1px solid var(--indigo-border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 16px;
+    font-size: 0.84rem;
+    color: var(--text);
+    flex-wrap: wrap;
+  }
+
+  /* HERO CONCENTRIC RING CARD (Samsung Health Inspired) */
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,168,126,0.09) 0%, rgba(14,165,233,0.04) 45%, transparent 72%);
+    pointer-events: none;
+  }
+
+  .hero-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .score-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+  }
+
+  .score-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--emerald) 0%, var(--sky) 100%);
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .concentric-wrap {
+    position: relative;
+    width: 214px;
+    height: 214px;
+    flex-shrink: 0;
+    margin: 0 auto;
+  }
+
+  .concentric-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+    padding: 46px;
+  }
+
+  .concentric-val {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .concentric-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .concentric-sub {
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-top: 4px;
+    color: var(--text-secondary);
+  }
+
+  .hero-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .hero-stat-box {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hero-stat-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .stat-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .hero-stat-num {
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .hero-stat-num small {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .hero-stat-foot {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Smart Nudges */
+  .nudges-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .nudge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    font-size: 0.84rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+  }
+
+  .nudge.good { background: var(--emerald-soft); border-color: var(--emerald-border); color: #0b6e52; }
+  [data-theme="dark"] .nudge.good { color: #6ee7b7; }
+  .nudge.warn { background: var(--amber-soft); border-color: var(--amber-border); color: #92400e; }
+  [data-theme="dark"] .nudge.warn { color: #fcd34d; }
+  .nudge.over { background: var(--coral-soft); border-color: var(--coral-border); color: #9f1239; }
+  [data-theme="dark"] .nudge.over { color: #fda4af; }
+  .nudge svg { flex-shrink: 0; }
+
+  /* Graphic Macro & Nutrient Tiles */
+  .tiles-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 22px 2px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tiles-heading {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .nutrient-tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .nut-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 15px 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .nut-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .nut-tile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .nut-tile-id {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nut-icon-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .nut-tile-label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .nut-tile-mid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .nut-tile-val {
+    font-size: 1.32rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .nut-tile-goal {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mini-ring {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--track-bg);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+  .progress-track.sm { height: 6px; }
+  .progress-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    transition: width 0.4s cubic-bezier(.4,0,.2,1), background-color 0.25s ease;
+  }
+
+  .micro-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 0.83rem;
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+  .micro-banner strong { color: var(--text); font-variant-numeric: tabular-nums; }
+
+  /* Interactive Hydration Wave Widget */
+  .water-card {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--sky-soft) 100%);
+    border: 1px solid var(--sky-border);
+    border-radius: var(--radius-xl);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  .water-hero {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 240px;
+  }
+
+  .wave-vessel {
+    width: 68px;
+    height: 68px;
+    border-radius: 22px;
+    background: #fff;
+    border: 2px solid var(--sky-border);
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: inset 0 2px 6px rgba(14, 165, 233, 0.12);
+  }
+  [data-theme="dark"] .wave-vessel {
+    background: #0f172a;
+  }
+
+  .wave-fill-box {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transition: height 0.55s cubic-bezier(.4,0,.2,1);
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  }
+
+  .wave-svg {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 200%;
+    height: 14px;
+    animation: waveDrift 3.6s linear infinite;
+  }
+
+  @keyframes waveDrift {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .wave-pct-text {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--sky-deep);
+    text-shadow: 0 1px 4px rgba(255,255,255,0.9);
+    z-index: 2;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-theme="dark"] .wave-pct-text {
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  }
+
+  .water-glasses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+  }
+
+  .glass-btn {
+    width: 24px;
+    height: 32px;
+    border-radius: 6px 6px 9px 9px;
+    border: 1.5px solid var(--sky-border);
+    background: var(--surface);
+    transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .glass-btn:hover { transform: translateY(-2px); border-color: var(--sky); }
+  .glass-btn.filled {
+    border-color: var(--sky-deep);
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+    box-shadow: 0 2px 6px rgba(14, 165, 233, 0.35);
+  }
+
+  .water-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Visual Meal Breakdown Cards */
+  .meals-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .meal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .meal-header {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .meal-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .meal-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .meal-icon-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+  .meal-icon-badge.Breakfast { background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%); }
+  .meal-icon-badge.Lunch { background: linear-gradient(135deg, #10b981 0%, #0d9488 100%); }
+  .meal-icon-badge.Dinner { background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%); }
+  .meal-icon-badge.Snacks { background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%); }
+
+  .meal-name {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  .meal-kcal-line {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .meal-kcal-line strong { color: var(--text); }
+
+  .meal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stacked-macro-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .stacked-macro-bar {
+    height: 7px;
+    width: 100%;
+    border-radius: var(--radius-pill);
+    background: var(--track-bg);
+    overflow: hidden;
+    display: flex;
+    gap: 2px;
+  }
+  .seg-carbs { background: #38bdf8; height: 100%; transition: width 0.35s ease; }
+  .seg-protein { background: #6366f1; height: 100%; transition: width 0.35s ease; }
+  .seg-fat { background: #f59e0b; height: 100%; transition: width 0.35s ease; }
+
+  .stacked-macro-legend {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .stacked-macro-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Entries */
+  .entry-item { border-bottom: 1px solid var(--border); }
+  .entry-item:last-child { border-bottom: none; }
+
+  .entry-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 20px;
+    cursor: pointer;
+    transition: background 0.14s ease;
+  }
+  .entry-row:hover { background: var(--surface-subtle); }
+
+  .entry-info { flex: 1; min-width: 0; }
+  .entry-name-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .entry-name { font-weight: 700; font-size: 0.93rem; color: var(--text); }
+  .entry-serving { font-size: 0.79rem; color: var(--text-muted); margin-top: 2px; }
+  .entry-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+
+  .mini-tag {
+    font-size: 0.71rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .mini-tag.warn { background: var(--amber-soft); color: #b45309; }
+  [data-theme="dark"] .mini-tag.warn { color: #fbbf24; }
+  .mini-tag.over { background: var(--coral-soft); color: var(--rose); }
+  [data-theme="dark"] .mini-tag.over { color: #fb7185; }
+  .mini-tag.good { background: var(--emerald-soft); color: var(--emerald); }
+  [data-theme="dark"] .mini-tag.good { color: var(--emerald-light); }
+
+  .entry-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .entry-kcal { font-weight: 800; font-size: 0.96rem; font-variant-numeric: tabular-nums; text-align: right; }
+  .entry-kcal span { display: block; font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+  .entry-chevron { color: var(--text-muted); transition: transform 0.2s ease; }
+  .entry-item.expanded .entry-chevron { transform: rotate(180deg); }
+
+  .entry-detail {
+    display: none;
+    padding: 16px 20px 18px;
+    background: var(--surface-subtle);
+    border-top: 1px dashed var(--border-strong);
+  }
+  .entry-item.expanded .entry-detail { display: block; }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 22px;
+  }
+
+  .nutrient-row { display: flex; flex-direction: column; gap: 5px; }
+  .nutrient-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 0.82rem; }
+  .nutrient-name { font-weight: 600; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nutrient-nums { font-size: 0.78rem; color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .nutrient-nums strong { color: var(--text); font-weight: 700; }
+
+  .detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .meal-empty {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+  }
+
+  /* Add Food View */
+  .add-top-controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+  .meal-selector-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.83rem;
+    font-weight: 600;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .chip:hover { border-color: var(--border-strong); color: var(--text); }
+  .chip.active {
+    background: linear-gradient(135deg, var(--emerald) 0%, #0d9488 100%);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(0, 168, 126, 0.25);
+  }
+
+  .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .search-box { position: relative; flex: 1; min-width: 220px; }
+  .search-box svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.92rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(0, 168, 126, 0.15);
+  }
+  .search-box .input { padding-left: 42px; border-radius: var(--radius-pill); }
+
+  .category-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 12px;
+  }
+
+  .food-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  }
+  .food-card:hover {
+    border-color: var(--emerald-border);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .food-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .food-card-name { font-weight: 700; font-size: 0.95rem; margin: 0; color: var(--text); }
+  .food-card-meta { font-size: 0.77rem; color: var(--text-muted); margin-top: 2px; }
+  .fav-btn {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; color: var(--text-muted); flex-shrink: 0;
+  }
+  .fav-btn:hover { background: var(--surface-subtle); }
+  .fav-btn.active { color: #f59e0b; }
+
+  .food-card-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .food-card-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 10px; border-top: 1px solid var(--border);
+  }
+  .food-kcal { font-weight: 800; font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+  .food-kcal small { font-weight: 600; font-size: 0.75rem; color: var(--text-muted); }
+
+  /* Trends & History */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .kpi-label {
+    font-size: 0.74rem; font-weight: 700; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .kpi-val {
+    font-size: 1.5rem; font-weight: 800; letter-spacing: -0.025em;
+    margin-top: 4px; font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub { font-size: 0.78rem; color: var(--text-secondary); margin-top: 3px; }
+
+  .chart-toggle {
+    display: inline-flex;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 3px;
+    gap: 2px;
+  }
+  .chart-toggle-btn {
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .chart-toggle-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .chart-wrap {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+    padding-top: 8px;
+  }
+
+  .chart-svg {
+    width: 100%;
+    min-width: 480px;
+    height: auto;
+    display: block;
+  }
+
+  .chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: #141923;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transform: translate(-50%, -105%);
+    transition: opacity 0.14s ease;
+    z-index: 10;
+    white-space: nowrap;
+  }
+  [data-theme="dark"] .chart-tooltip {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+  .chart-tooltip.visible { opacity: 1; }
+
+  .chart-hit { cursor: pointer; }
+  .chart-hit:hover .bar-shape { filter: brightness(1.08); }
+
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table.trend-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    font-variant-numeric: tabular-nums;
+  }
+  table.trend-table th, table.trend-table td {
+    padding: 11px 10px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.trend-table th:first-child, table.trend-table td:first-child {
+    text-align: left; font-weight: 700;
+  }
+  table.trend-table th {
+    font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--text-muted); background: var(--surface-subtle);
+  }
+  table.trend-table tr.selected-day-row { background: var(--emerald-soft); }
+  table.trend-table tbody tr:hover { background: var(--surface-hover); cursor: pointer; }
+
+  /* Goals */
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  .preset-card {
+    text-align: left;
+    padding: 15px 16px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    transition: all 0.16s ease;
+  }
+  .preset-card:hover {
+    border-color: var(--emerald);
+    background: var(--emerald-soft);
+    transform: translateY(-1px);
+  }
+  .preset-card strong { display: block; font-size: 0.92rem; color: var(--text); }
+  .preset-card span { display: block; font-size: 0.78rem; color: var(--text-secondary); margin-top: 3px; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label {
+    font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .field label small { color: var(--text-muted); font-weight: 500; }
+  .form-actions { display: flex; align-items: center; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(12, 18, 28, 0.52);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    width: 100%;
+    max-width: 570px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    animation: modalIn 0.2s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.96) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px; padding: 20px 22px 14px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: var(--surface); z-index: 2;
+  }
+  .modal-title { margin: 0; font-size: 1.12rem; font-weight: 800; }
+  .modal-body { padding: 18px 22px; }
+  .modal-footer {
+    display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+    padding: 14px 22px 18px; border-top: 1px solid var(--border);
+    background: var(--surface-subtle); border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    flex-wrap: wrap;
+  }
+
+  .serving-box {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .stepper-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .qty-presets { display: flex; gap: 6px; flex-wrap: wrap; }
+  .qty-chip {
+    padding: 5px 11px; border-radius: var(--radius-pill);
+    background: var(--surface); border: 1px solid var(--border-strong);
+    font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);
+  }
+  .qty-chip:hover, .qty-chip.active {
+    background: var(--emerald); border-color: var(--emerald); color: #fff;
+  }
+
+  .preview-kcal-banner {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 14px 16px; background: var(--emerald-soft); border-radius: var(--radius-md);
+    margin-bottom: 14px;
+  }
+  .preview-kcal-banner strong {
+    font-size: 1.6rem; font-weight: 800; color: var(--emerald); font-variant-numeric: tabular-nums;
+  }
+  [data-theme="dark"] .preview-kcal-banner strong { color: var(--emerald-light); }
+
+  /* Toast */
+  .toast-wrap {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+    max-width: calc(100vw - 32px);
+  }
+  .toast {
+    pointer-events: auto;
+    display: flex; align-items: center; gap: 12px;
+    background: #141923; color: #fff;
+    padding: 11px 18px; border-radius: var(--radius-pill);
+    font-size: 0.87rem; font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    animation: fadeUp 0.2s ease;
+  }
+  [data-theme="dark"] .toast { background: #f1f5f9; color: #0f172a; }
+  .toast-action {
+    color: #34d399; font-weight: 700; text-decoration: underline;
+    cursor: pointer; background: none; border: none; padding: 0;
+  }
+  [data-theme="dark"] .toast-action { color: #059669; }
+
+  /* Responsive */
+  @media (max-width: 880px) {
+    .hero-layout { grid-template-columns: 1fr; gap: 20px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 720px) {
+    .desktop-nav { display: none; }
+    .mobile-nav { display: flex; }
+    .main-wrap { padding: 10px 14px 104px; }
+    .header-inner { padding: 10px 14px; }
+    .date-label-pretty { font-size: 1.38rem; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .hero-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .toast-wrap { bottom: 88px; }
+  }
+
+  @media (max-width: 440px) {
+    .nutrient-tiles-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .nut-tile { padding: 12px; }
+    .nut-tile-val { font-size: 1.15rem; }
+    .mini-ring { width: 38px; height: 38px; }
+  }
+
+  /* v3 Polish & Tighter Density */
+  * { min-width: 0; }
+  .main-wrap { padding: 10px 18px 48px; }
+  .hero-card { padding: 20px 22px; margin-bottom: 14px; }
+  .hero-top-row { margin-bottom: 14px; }
+  .hero-layout { gap: 22px; }
+  .date-bar { margin-bottom: 14px; }
+  .tiles-header { margin: 18px 2px 10px; }
+  .nutrient-tiles-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .nut-tile { padding: 13px 14px; gap: 8px; }
+  .nut-tile-val { font-size: 1.24rem; }
+  .micro-banner { padding: 10px 16px; margin-bottom: 14px; }
+  .water-card { padding: 16px 20px; margin-bottom: 18px; }
+  .meal-header { padding: 14px 18px; gap: 10px; }
+  .entry-row { padding: 11px 18px; }
+  .entry-detail { padding: 14px 18px 16px; }
+
+  /* Vitamins Summary Card */
+  .vitamins-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+  .vitamins-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+  .vit-item {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .vit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .vit-name {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .vit-val {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .vit-val strong {
+    color: var(--text);
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .vit-subhead {
+    font-size: 0.73rem;
+    font-weight: 800;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 14px 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .vit-breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+  .vit-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+  }
+  .vit-mini-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px;
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .vit-mini-top strong { color: var(--text); font-weight: 700; }
+  .vit-mini-top span { color: var(--text-muted); font-weight: 600; }
+  .vit-mini-num {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Collapsible details in forms */
+  details.opt-section {
+    margin-top: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    padding: 10px 14px;
+  }
+  details.opt-section summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  details.opt-section summary::-webkit-details-marker { display: none; }
+  details.opt-section summary::after {
+    content: "+";
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: transform 0.2s ease;
+  }
+  details.opt-section[open] summary::after { content: "−"; }
+  details.opt-section[open] .opt-inner { margin-top: 12px; }
+
+  @media (max-width: 960px) {
+    .nutrient-tiles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .vitamins-grid, .vit-breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .main-wrap { padding: 8px 12px 112px; }
+    .nutrient-tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .vitamins-grid, .vit-breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .hero-card { padding: 16px; }
+    .hero-stat-box { padding: 12px 13px; }
+    .card { padding: 16px; }
+    .vitamins-card { padding: 15px 16px; }
+    .water-card { padding: 15px 16px; gap: 14px; }
+    .water-hero { min-width: 0; width: 100%; }
+  }
+  @media (max-width: 400px) {
+    .hero-stats-grid { grid-template-columns: 1fr; }
+    .vitamins-grid, .vit-breakdown-grid { grid-template-columns: 1fr; }
+  }
+
+
+  /* PWA Install & Export Card */
+  .pwa-card {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--emerald-soft) 100%);
+    border-color: var(--emerald-border);
+  }
+  .pwa-steps {
+    margin: 12px 0 0;
+    padding-left: 18px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .pwa-steps strong { color: var(--text); }
+  .pwa-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pwa-mini-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #00a87e 0%, #0ea5e9 100%);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(0, 168, 126, 0.28);
+  }
+
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+      </div>
+      <span>NourishLog</span>
+    </div>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button class="nav-tab active" data-view="today" onclick="switchView('today')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+        Home
+      </button>
+      <button class="nav-tab" data-view="add" onclick="switchView('add')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+        Add Food
+      </button>
+      <button class="nav-tab" data-view="history" onclick="switchView('history')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        Trends
+      </button>
+      <button class="nav-tab" data-view="goals" onclick="switchView('goals')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        Goals
+      </button>
+    </nav>
+
+    <div class="header-right">
+      <button class="theme-toggle" id="theme-toggle-btn" title="Toggle light/dark mode" aria-label="Toggle theme" onclick="toggleTheme()"></button>
+      <button class="btn btn-primary btn-sm" onclick="openQuickAdd('Breakfast')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        Log Food
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="main-wrap">
+  <!-- HOME / TODAY VIEW -->
+  <section id="view-today" class="view active" aria-label="Today's nutrition dashboard">
+    <div class="date-bar">
+      <div>
+        <h1 id="today-heading" class="date-label-pretty">Today</h1>
+        <p id="today-subheading" class="section-subtitle"></p>
+      </div>
+      <div class="date-controls">
+        <button class="icon-btn" title="Previous day" aria-label="Previous day" onclick="shiftDate(-1)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <input type="date" id="date-picker" class="date-input" aria-label="Select date" onchange="setSelectedDate(this.value)">
+        <button class="icon-btn" title="Next day" aria-label="Next day" onclick="shiftDate(1)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button class="btn btn-soft btn-sm" id="jump-today-btn" onclick="jumpToToday()">Today</button>
+      </div>
+    </div>
+
+    <div id="sample-banner-slot"></div>
+
+    <!-- HERO CONCENTRIC RINGS -->
+    <div class="hero-card">
+      <div class="hero-top-row">
+        <div>
+          <h2 class="card-title" style="font-size:1.12rem;">Daily Balance</h2>
+          <p class="section-subtitle" id="hero-subtitle">Concentric rings for Energy, Protein/Fiber &amp; Hydration</p>
+        </div>
+        <div class="score-badge" id="wellness-score-badge"></div>
+      </div>
+
+      <div class="hero-layout">
+        <div class="concentric-wrap" id="concentric-ring-slot"></div>
+        <div class="hero-stats-grid" id="hero-stats-slot"></div>
+      </div>
+
+      <div id="nudges-slot" class="nudges-wrap"></div>
+    </div>
+
+    <!-- GRAPHIC MACRO & NUTRIENT TILES -->
+    <div class="tiles-header">
+      <h2 class="tiles-heading">Nutrients &amp; Daily Limits</h2>
+      <span class="section-subtitle" style="margin:0;">Tap meal items below for per-food % DV</span>
+    </div>
+    <div class="nutrient-tiles-grid" id="nutrient-tiles-slot"></div>
+    <div class="micro-banner" id="micro-strip-slot"></div>
+
+    <!-- DAILY VITAMINS & MICRONUTRIENTS SUMMARY -->
+    <div class="vitamins-card" id="vitamins-card">
+      <div class="card-title-row" style="margin-bottom:12px;">
+        <div>
+          <h2 class="card-title" style="font-size:0.98rem;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Daily Vitamins (% Daily Value)
+          </h2>
+          <p class="section-subtitle" id="vitamins-subtitle" style="margin:1px 0 0;">Live totals across all meals logged today</p>
+        </div>
+        <span class="status-pill good" id="vitamins-met-pill">0 / 8 met</span>
+      </div>
+      <div class="vitamins-grid" id="vitamins-grid-slot"></div>
+    </div>
+
+    <!-- INTERACTIVE HYDRATION WAVE WIDGET -->
+    <div class="water-card" id="water-card">
+      <div class="water-hero">
+        <div class="wave-vessel" aria-hidden="true">
+          <div class="wave-fill-box" id="wave-fill-box" style="height:50%;">
+            <svg class="wave-svg" viewBox="0 0 120 14" preserveAspectRatio="none">
+              <path d="M0 7 Q15 0 30 7 T60 7 T90 7 T120 7 V14 H0 Z" fill="#38bdf8"/>
+            </svg>
+          </div>
+          <div class="wave-pct-text" id="wave-pct-text">0%</div>
+        </div>
+        <div>
+          <div style="font-weight:800;font-size:1.02rem;letter-spacing:-0.015em;">Hydration</div>
+          <div id="water-readout" style="font-size:0.84rem;color:var(--text-secondary);font-variant-numeric:tabular-nums;margin-top:2px;"></div>
+        </div>
+      </div>
+      <div class="water-glasses" id="water-glasses-slot" aria-label="Water glasses tracker"></div>
+      <div class="water-controls">
+        <button class="btn btn-secondary btn-sm" onclick="adjustWater(-1)" aria-label="Remove one glass">−1</button>
+        <button class="btn btn-sky btn-sm" onclick="adjustWater(1)">+1 glass</button>
+        <button class="btn btn-secondary btn-sm" onclick="adjustWaterMl(500)">+500 ml</button>
+      </div>
+    </div>
+
+    <!-- MEAL CARDS -->
+    <div class="tiles-header" style="margin-top:8px;">
+      <h2 class="tiles-heading">Meals</h2>
+      <span class="section-subtitle" style="margin:0;" id="meals-count-label"></span>
+    </div>
+    <div class="meals-grid" id="meals-slot"></div>
+  </section>
+
+  <!-- ADD FOOD VIEW -->
+  <section id="view-add" class="view" aria-label="Add food">
+    <div class="date-bar">
+      <div>
+        <h1 class="date-label-pretty">Add Food</h1>
+        <p class="section-subtitle" id="add-date-subtitle">Logging to Today</p>
+      </div>
+      <button class="btn btn-primary" onclick="openCustomFoodModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        Create Custom Food
+      </button>
+    </div>
+
+    <div class="card add-top-controls">
+      <div class="meal-selector-pills">
+        <span style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);margin-right:4px;">Add to meal:</span>
+        <div id="add-meal-pills" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="food-search" class="input" placeholder="Search 72 everyday foods or your custom entries..." oninput="renderFoodCatalog()">
+        </div>
+        <button class="btn btn-secondary" onclick="clearFoodSearch()">Clear</button>
+      </div>
+
+      <div class="category-strip" id="category-strip"></div>
+    </div>
+
+    <div id="catalog-count" style="font-size:0.82rem;color:var(--text-secondary);margin:0 0 10px 6px;font-weight:600;"></div>
+    <div class="food-grid" id="food-catalog-grid"></div>
+  </section>
+
+  <!-- TRENDS & HISTORY VIEW -->
+  <section id="view-history" class="view" aria-label="Trends and history">
+    <div class="date-bar">
+      <div>
+        <h1 class="date-label-pretty">Trends &amp; History</h1>
+        <p class="section-subtitle" id="history-range-label">Last 7 days ending on selected date</p>
+      </div>
+      <div class="chart-toggle" role="tablist" aria-label="Chart style">
+        <button class="chart-toggle-btn active" id="chart-mode-bar" onclick="setChartMode('bar')">Bars</button>
+        <button class="chart-toggle-btn" id="chart-mode-area" onclick="setChartMode('area')">Trend Line</button>
+      </div>
+    </div>
+
+    <div id="history-metric-pills" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;"></div>
+
+    <div class="kpi-grid" id="history-kpis"></div>
+
+    <div class="card">
+      <div class="card-title-row">
+        <div>
+          <h2 class="card-title" id="trend-chart-title">Calories (Last 7 Days)</h2>
+          <p class="section-subtitle">Hover or tap a day for details · Click any day to open its log.</p>
+        </div>
+        <div style="display:flex;gap:12px;font-size:0.76rem;font-weight:600;color:var(--text-secondary);align-items:center;flex-wrap:wrap;">
+          <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="background:var(--emerald);"></span>Good</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="background:var(--amber);"></span>Watch</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="background:var(--coral);"></span>High</span>
+        </div>
+      </div>
+      <div class="chart-wrap" id="trend-chart-wrap">
+        <div id="trend-chart-slot"></div>
+        <div id="chart-tooltip" class="chart-tooltip"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+        <h2 class="card-title">7-Day Nutrition Breakdown</h2>
+        <span class="section-subtitle" style="margin:0;">Tap a row to open that day</span>
+      </div>
+      <div class="table-wrap" id="trend-table-slot"></div>
+    </div>
+  </section>
+
+  <!-- GOALS & SETTINGS VIEW -->
+  <section id="view-goals" class="view" aria-label="Goals and settings">
+    <div class="date-bar">
+      <div>
+        <h1 class="date-label-pretty">Goals &amp; Settings</h1>
+        <p class="section-subtitle">Customize your daily targets, appearance, and saved data.</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="toggleTheme()" id="goals-theme-btn">Switch Theme</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+        <h2 class="card-title">Quick Goal Presets</h2>
+      </div>
+      <div class="preset-grid" id="preset-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+        <h2 class="card-title">Daily Targets &amp; Limits</h2>
+      </div>
+      <form id="goals-form" onsubmit="saveGoals(event)">
+        <div class="form-grid" id="goals-form-fields"></div>
+        <details class="opt-section">
+          <summary>Vitamin Daily Value Targets (optional)</summary>
+          <div class="opt-inner form-grid" id="goals-vitamin-fields"></div>
+        </details>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Goals</button>
+          <button type="button" class="btn btn-secondary" onclick="applyPreset('balanced')">Reset to Balanced Default</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card pwa-card">
+      <div class="card-title-row" style="margin-bottom:10px;">
+        <div class="pwa-badge-row">
+          <div class="pwa-mini-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          </div>
+          <div>
+            <h2 class="card-title" style="margin:0;">Install on Android &amp; Export PWA Files</h2>
+            <p class="section-subtitle" style="margin:1px 0 0;">Offline-ready standalone app · ready for Chrome Install or PWABuilder APK</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="pwa-install-btn" style="display:none;" onclick="promptPwaInstall()">Install App</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="downloadPwaIndexHtml()">Download index.html</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="downloadManifestJson()">Download manifest.json</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="downloadServiceWorkerJs()">Download sw.js</button>
+      </div>
+      <ol class="pwa-steps">
+        <li>Download the 3 files above into one folder and upload them to <strong>Netlify Drop</strong> or <strong>GitHub Pages</strong> (HTTPS).</li>
+        <li>Open the link in <strong>Android Chrome</strong> and tap <strong>Install app</strong> / <strong>Add to Home screen</strong> for full-screen offline use.</li>
+        <li>To wrap as an Android APK, paste your hosted HTTPS URL into <strong>PWABuilder.com</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+        <h2 class="card-title">Your Saved Data</h2>
+      </div>
+      <p class="section-subtitle" style="margin-bottom:14px;">All food logs, custom foods, favorites, water intake, theme preference, and goals stay privately in your browser's local storage.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button class="btn btn-secondary" onclick="exportData()">Export Backup (JSON)</button>
+        <label class="btn btn-secondary" style="cursor:pointer;">
+          Import Backup (JSON)
+          <input type="file" id="import-file-input" accept="application/json" style="display:none;" onchange="importData(event)">
+        </label>
+        <button class="btn btn-soft" onclick="confirmAction('Reload sample week?', 'This will replace your current food logs with a realistic 7-day sample dataset.', loadSampleWeek)">Load Sample Week</button>
+        <button class="btn btn-danger-soft" onclick="confirmAction('Clear all food logs?', 'This permanently removes all daily food entries and water logs. Your custom foods, favorites, and goals will stay.', clearLogsOnly)">Clear Food Logs</button>
+        <button class="btn btn-danger-soft" onclick="confirmAction('Reset everything?', 'This deletes all logs, custom foods, favorites, and custom goals and returns the app to clean defaults.', resetEverything)">Reset Everything</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FLOATING MOBILE PILL NAV -->
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <button class="nav-tab active" data-view="today" onclick="switchView('today')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+    Home
+  </button>
+  <button class="nav-tab" data-view="add" onclick="switchView('add')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+    Add
+  </button>
+  <button class="nav-tab" data-view="history" onclick="switchView('history')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+    Trends
+  </button>
+  <button class="nav-tab" data-view="goals" onclick="switchView('goals')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+    Goals
+  </button>
+</nav>
+
+<!-- SERVING ADJUSTER MODAL -->
+<div id="serving-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="serving-modal-title">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3 id="serving-modal-title" class="modal-title">Add Food</h3>
+        <p id="serving-modal-sub" class="section-subtitle"></p>
+      </div>
+      <button class="icon-btn" aria-label="Close" onclick="closeModal('serving-modal')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="serving-box">
+        <div class="stepper-row">
+          <div style="flex:1;min-width:130px;">
+            <label for="srv-qty" style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-secondary);margin-bottom:4px;">Servings (multiplier)</label>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button type="button" class="icon-btn bordered" onclick="nudgeQty(-0.25)" aria-label="Decrease serving">−</button>
+              <input type="number" id="srv-qty" class="input" min="0.1" max="50" step="0.05" value="1" oninput="updateServingPreview()" style="text-align:center;font-weight:700;">
+              <button type="button" class="icon-btn bordered" onclick="nudgeQty(0.25)" aria-label="Increase serving">+</button>
+            </div>
+          </div>
+          <div style="flex:1;min-width:130px;">
+            <label for="srv-unit" style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-secondary);margin-bottom:4px;">Unit label</label>
+            <input type="text" id="srv-unit" class="input" placeholder="e.g. cup, slice, 100g" oninput="updateServingPreview()">
+          </div>
+          <div style="flex:1;min-width:130px;">
+            <label for="srv-meal" style="display:block;font-size:0.78rem;font-weight:700;color:var(--text-secondary);margin-bottom:4px;">Meal</label>
+            <select id="srv-meal" class="input">
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Snacks">Snacks</option>
+            </select>
+          </div>
+        </div>
+        <div class="qty-presets" id="qty-presets">
+          <button type="button" class="qty-chip" onclick="setQtyPreset(0.25)">¼×</button>
+          <button type="button" class="qty-chip" onclick="setQtyPreset(0.5)">½×</button>
+          <button type="button" class="qty-chip" onclick="setQtyPreset(0.75)">¾×</button>
+          <button type="button" class="qty-chip" onclick="setQtyPreset(1)">1×</button>
+          <button type="button" class="qty-chip" onclick="setQtyPreset(1.5)">1.5×</button>
+          <button type="button" class="qty-chip" onclick="setQtyPreset(2)">2×</button>
+          <button type="button" class="qty-chip" onclick="setQtyPreset(3)">3×</button>
+        </div>
+      </div>
+
+      <div class="preview-kcal-banner">
+        <div>
+          <div style="font-size:0.76rem;font-weight:700;color:var(--emerald);text-transform:uppercase;letter-spacing:0.05em;">Total Energy</div>
+          <div id="preview-serving-text" style="font-size:0.84rem;color:var(--text-secondary);">1 serving</div>
+        </div>
+        <div style="text-align:right;">
+          <strong id="preview-kcal">0</strong>
+          <span style="font-size:0.82rem;color:var(--text-secondary);font-weight:600;"> kcal</span>
+          <div id="preview-kcal-pct" style="font-size:0.76rem;color:var(--text-muted);">0% of daily goal</div>
+        </div>
+      </div>
+
+      <div class="detail-grid" id="serving-preview-grid"></div>
+      <div class="vit-subhead"><span>Vitamins (% DV)</span><span>Scaled to serving</span></div>
+      <div class="vit-breakdown-grid" id="serving-preview-vitamins"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="closeModal('serving-modal')">Cancel</button>
+      <button type="button" class="btn btn-primary" id="serving-save-btn" onclick="commitServingModal()">Add to Log</button>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOM FOOD MODAL -->
+<div id="custom-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="custom-modal-title">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3 id="custom-modal-title" class="modal-title">Create Custom Food</h3>
+        <p class="section-subtitle">Saved to your personal food list for quick reuse anytime.</p>
+      </div>
+      <button class="icon-btn" aria-label="Close" onclick="closeModal('custom-modal')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="custom-food-form" onsubmit="saveCustomFood(event)">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="cf-name">Food or meal name *</label>
+            <input type="text" id="cf-name" class="input" required maxlength="80" placeholder="e.g. Homemade Berry Overnight Oats">
+          </div>
+          <div class="field">
+            <label for="cf-category">Category</label>
+            <select id="cf-category" class="input">
+              <option value="Meals">Meals</option>
+              <option value="Fruits">Fruits</option>
+              <option value="Vegetables">Vegetables</option>
+              <option value="Grains">Grains</option>
+              <option value="Proteins">Proteins</option>
+              <option value="Dairy">Dairy</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Drinks">Drinks</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-unit">Serving description *</label>
+            <input type="text" id="cf-unit" class="input" required maxlength="40" value="1 serving" placeholder="e.g. 1 bowl (300g)">
+          </div>
+          <div class="field">
+            <label for="cf-calories">Calories (kcal) *</label>
+            <input type="number" id="cf-calories" class="input" required min="0" max="5000" step="1" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="cf-protein">Protein (g)</label>
+            <input type="number" id="cf-protein" class="input" min="0" max="500" step="0.1" value="0">
+          </div>
+          <div class="field">
+            <label for="cf-carbs">Carbs (g)</label>
+            <input type="number" id="cf-carbs" class="input" min="0" max="500" step="0.1" value="0">
+          </div>
+          <div class="field">
+            <label for="cf-sugar">Sugar (g)</label>
+            <input type="number" id="cf-sugar" class="input" min="0" max="500" step="0.1" value="0">
+          </div>
+          <div class="field">
+            <label for="cf-fiber">Fiber (g)</label>
+            <input type="number" id="cf-fiber" class="input" min="0" max="200" step="0.1" value="0">
+          </div>
+          <div class="field">
+            <label for="cf-fat">Total Fat (g)</label>
+            <input type="number" id="cf-fat" class="input" min="0" max="300" step="0.1" value="0">
+          </div>
+          <div class="field">
+            <label for="cf-satFat">Saturated Fat (g)</label>
+            <input type="number" id="cf-satFat" class="input" min="0" max="200" step="0.1" value="0">
+          </div>
+          <div class="field">
+            <label for="cf-sodium">Sodium / Salt (mg)</label>
+            <input type="number" id="cf-sodium" class="input" min="0" max="10000" step="1" value="0">
+          </div>
+          <div class="field">
+            <label for="cf-cholesterol">Cholesterol (mg)</label>
+            <input type="number" id="cf-cholesterol" class="input" min="0" max="2000" step="1" value="0">
+          </div>
+          <div class="field">
+            <label for="cf-potassium">Potassium (mg)</label>
+            <input type="number" id="cf-potassium" class="input" min="0" max="10000" step="1" value="0">
+          </div>
+        </div>
+        <details class="opt-section">
+          <summary>Vitamins &amp; Micronutrients (optional)</summary>
+          <div class="opt-inner form-grid">
+            <div class="field"><label for="cf-vitA">Vitamin A <small>mcg RAE</small></label><input type="number" id="cf-vitA" class="input" min="0" max="50000" step="1" value="0"></div>
+            <div class="field"><label for="cf-vitC">Vitamin C <small>mg</small></label><input type="number" id="cf-vitC" class="input" min="0" max="5000" step="0.1" value="0"></div>
+            <div class="field"><label for="cf-vitD">Vitamin D <small>mcg</small></label><input type="number" id="cf-vitD" class="input" min="0" max="1000" step="0.1" value="0"></div>
+            <div class="field"><label for="cf-vitE">Vitamin E <small>mg</small></label><input type="number" id="cf-vitE" class="input" min="0" max="1000" step="0.1" value="0"></div>
+            <div class="field"><label for="cf-vitK">Vitamin K <small>mcg</small></label><input type="number" id="cf-vitK" class="input" min="0" max="5000" step="0.1" value="0"></div>
+            <div class="field"><label for="cf-vitB6">Vitamin B6 <small>mg</small></label><input type="number" id="cf-vitB6" class="input" min="0" max="200" step="0.01" value="0"></div>
+            <div class="field"><label for="cf-vitB12">Vitamin B12 <small>mcg</small></label><input type="number" id="cf-vitB12" class="input" min="0" max="1000" step="0.01" value="0"></div>
+            <div class="field"><label for="cf-folate">Folate (B9) <small>mcg DFE</small></label><input type="number" id="cf-folate" class="input" min="0" max="5000" step="1" value="0"></div>
+          </div>
+        </details>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:0.86rem;cursor:pointer;">
+          <input type="checkbox" id="cf-log-now" checked style="width:16px;height:16px;accent-color:var(--emerald);">
+          Also log immediately to <strong id="cf-target-meal-label">Breakfast</strong>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('custom-modal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Custom Food</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-header">
+      <h3 id="confirm-title" class="modal-title">Are you sure?</h3>
+      <button class="icon-btn" aria-label="Close" onclick="closeModal('confirm-modal')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-message" style="margin:0;color:var(--text-secondary);font-size:0.92rem;line-height:1.5;"></p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="closeModal('confirm-modal')">Cancel</button>
+      <button type="button" class="btn btn-primary" id="confirm-ok-btn" style="background:var(--coral);box-shadow:none;">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'nourishlog_v1';
+  const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
+  const CATEGORIES = ['All', 'Favorites', 'My Custom', 'Fruits', 'Vegetables', 'Grains', 'Proteins', 'Dairy', 'Meals', 'Snacks', 'Drinks'];
+
+  const MEAL_SVG = {
+    Breakfast: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M4.93 7.93l2.83 2.83M19.07 7.93l-2.83 2.83M2 16h20M6 16a6 6 0 0 1 12 0"/></svg>',
+    Lunch: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>',
+    Dinner: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    Snacks: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>'
+  };
+
+  const NUTRIENT_SVG = {
+    sugar: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>',
+    sodium: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M9 5h6M6 12h12l-1.5 8.5a2 2 0 0 1-2 1.5h-5a2 2 0 0 1-2-1.5z"/></svg>',
+    fat: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+    satFat: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+    fiber: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>',
+    protein: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/></svg>',
+    carbs: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22 16 8M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94ZM7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94ZM11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/></svg>'
+  };
+
+  const BUILTIN_FOODS = [
+    // Fruits (10)
+    { id: 'fr_apple', name: 'Apple (medium)', category: 'Fruits', unit: '1 medium (182g)', calories: 95, protein: 0.5, carbs: 25, sugar: 19, fiber: 4.4, fat: 0.3, satFat: 0.1, sodium: 2, cholesterol: 0, potassium: 195, vitA: 5, vitC: 8.4, vitD: 0, vitE: 0.3, vitK: 4.0, vitB6: 0.07, vitB12: 0, folate: 5 },
+    { id: 'fr_banana', name: 'Banana (medium)', category: 'Fruits', unit: '1 medium (118g)', calories: 105, protein: 1.3, carbs: 27, sugar: 14, fiber: 3.1, fat: 0.4, satFat: 0.1, sodium: 1, cholesterol: 0, potassium: 422, vitA: 4, vitC: 10.3, vitD: 0, vitE: 0.1, vitK: 0.6, vitB6: 0.43, vitB12: 0, folate: 24 },
+    { id: 'fr_blueberries', name: 'Blueberries (fresh)', category: 'Fruits', unit: '1 cup (148g)', calories: 84, protein: 1.1, carbs: 21, sugar: 15, fiber: 3.6, fat: 0.5, satFat: 0, sodium: 1, cholesterol: 0, potassium: 114, vitA: 4, vitC: 14.4, vitD: 0, vitE: 0.8, vitK: 28.6, vitB6: 0.08, vitB12: 0, folate: 9 },
+    { id: 'fr_strawberries', name: 'Strawberries (sliced)', category: 'Fruits', unit: '1 cup (152g)', calories: 49, protein: 1, carbs: 12, sugar: 7.4, fiber: 3, fat: 0.5, satFat: 0, sodium: 2, cholesterol: 0, potassium: 233, vitA: 1, vitC: 89.4, vitD: 0, vitE: 0.4, vitK: 3.3, vitB6: 0.07, vitB12: 0, folate: 36 },
+    { id: 'fr_orange', name: 'Orange (medium)', category: 'Fruits', unit: '1 medium (131g)', calories: 62, protein: 1.2, carbs: 15.4, sugar: 12.2, fiber: 3.1, fat: 0.2, satFat: 0, sodium: 0, cholesterol: 0, potassium: 237, vitA: 14, vitC: 69.7, vitD: 0, vitE: 0.2, vitK: 0, vitB6: 0.08, vitB12: 0, folate: 39 },
+    { id: 'fr_avocado', name: 'Avocado', category: 'Fruits', unit: '½ medium (75g)', calories: 120, protein: 1.5, carbs: 6.4, sugar: 0.5, fiber: 5, fat: 11, satFat: 1.6, sodium: 5, cholesterol: 0, potassium: 364, vitA: 5, vitC: 7.5, vitD: 0, vitE: 1.6, vitK: 15.8, vitB6: 0.19, vitB12: 0, folate: 61 },
+    { id: 'fr_grapes', name: 'Red Grapes', category: 'Fruits', unit: '1 cup (151g)', calories: 104, protein: 1.1, carbs: 27, sugar: 23, fiber: 1.4, fat: 0.2, satFat: 0.1, sodium: 3, cholesterol: 0, potassium: 288, vitA: 5, vitC: 4.8, vitD: 0, vitE: 0.3, vitK: 22.0, vitB6: 0.13, vitB12: 0, folate: 3 },
+    { id: 'fr_mango', name: 'Mango (chunks)', category: 'Fruits', unit: '1 cup (165g)', calories: 99, protein: 1.4, carbs: 25, sugar: 22.5, fiber: 2.6, fat: 0.6, satFat: 0.1, sodium: 2, cholesterol: 0, potassium: 277, vitA: 89, vitC: 60.1, vitD: 0, vitE: 1.5, vitK: 6.9, vitB6: 0.2, vitB12: 0, folate: 71 },
+    { id: 'fr_pear', name: 'Pear (medium)', category: 'Fruits', unit: '1 medium (178g)', calories: 101, protein: 0.6, carbs: 27, sugar: 17, fiber: 5.5, fat: 0.3, satFat: 0, sodium: 2, cholesterol: 0, potassium: 206, vitA: 2, vitC: 7.5, vitD: 0, vitE: 0.2, vitK: 8.0, vitB6: 0.05, vitB12: 0, folate: 12 },
+    { id: 'fr_kiwi', name: 'Kiwi', category: 'Fruits', unit: '1 medium (76g)', calories: 46, protein: 0.9, carbs: 11, sugar: 6.8, fiber: 2.3, fat: 0.4, satFat: 0, sodium: 2, cholesterol: 0, potassium: 237, vitA: 3, vitC: 70.5, vitD: 0, vitE: 1.1, vitK: 30.6, vitB6: 0.05, vitB12: 0, folate: 19 },
+
+    // Vegetables (10)
+    { id: 'vg_broccoli', name: 'Steamed Broccoli', category: 'Vegetables', unit: '1 cup (156g)', calories: 55, protein: 3.7, carbs: 11.2, sugar: 2.2, fiber: 5.1, fat: 0.6, satFat: 0.1, sodium: 64, cholesterol: 0, potassium: 457, vitA: 120, vitC: 101, vitD: 0, vitE: 2.3, vitK: 220, vitB6: 0.31, vitB12: 0, folate: 168 },
+    { id: 'vg_spinach', name: 'Baby Spinach (raw)', category: 'Vegetables', unit: '2 cups (60g)', calories: 14, protein: 1.7, carbs: 2.2, sugar: 0.2, fiber: 1.3, fat: 0.2, satFat: 0, sodium: 47, cholesterol: 0, potassium: 335, vitA: 281, vitC: 16.9, vitD: 0, vitE: 1.2, vitK: 290, vitB6: 0.12, vitB12: 0, folate: 116 },
+    { id: 'vg_sweetpotato', name: 'Baked Sweet Potato', category: 'Vegetables', unit: '1 medium (114g)', calories: 103, protein: 2.3, carbs: 24, sugar: 7.4, fiber: 3.8, fat: 0.2, satFat: 0, sodium: 41, cholesterol: 0, potassium: 542, vitA: 1096, vitC: 22.3, vitD: 0, vitE: 0.8, vitK: 2.6, vitB6: 0.33, vitB12: 0, folate: 7 },
+    { id: 'vg_carrots', name: 'Baby Carrots', category: 'Vegetables', unit: '1 cup (122g)', calories: 43, protein: 0.8, carbs: 10, sugar: 5.8, fiber: 3.5, fat: 0.2, satFat: 0, sodium: 95, cholesterol: 0, potassium: 289, vitA: 840, vitC: 3.2, vitD: 0, vitE: 0.4, vitK: 11.5, vitB6: 0.13, vitB12: 0, folate: 17 },
+    { id: 'vg_tomatoes', name: 'Cherry Tomatoes', category: 'Vegetables', unit: '1 cup (149g)', calories: 27, protein: 1.3, carbs: 5.8, sugar: 3.9, fiber: 1.8, fat: 0.3, satFat: 0, sodium: 7, cholesterol: 0, potassium: 353, vitA: 62, vitC: 20.4, vitD: 0, vitE: 0.8, vitK: 11.8, vitB6: 0.12, vitB12: 0, folate: 22 },
+    { id: 'vg_cucumber', name: 'Cucumber (sliced)', category: 'Vegetables', unit: '1 cup (119g)', calories: 16, protein: 0.7, carbs: 3.8, sugar: 1.7, fiber: 0.6, fat: 0.1, satFat: 0, sodium: 2, cholesterol: 0, potassium: 175, vitA: 6, vitC: 3.3, vitD: 0, vitE: 0.0, vitK: 19.5, vitB6: 0.05, vitB12: 0, folate: 8 },
+    { id: 'vg_bellpepper', name: 'Red Bell Pepper', category: 'Vegetables', unit: '1 medium (119g)', calories: 37, protein: 1.2, carbs: 7.2, sugar: 5, fiber: 2.5, fat: 0.4, satFat: 0.1, sodium: 5, cholesterol: 0, potassium: 251, vitA: 187, vitC: 152, vitD: 0, vitE: 1.9, vitK: 5.8, vitB6: 0.35, vitB12: 0, folate: 55 },
+    { id: 'vg_brussels', name: 'Roasted Brussels Sprouts', category: 'Vegetables', unit: '1 cup (156g)', calories: 112, protein: 4, carbs: 11, sugar: 2.7, fiber: 4, fat: 6.5, satFat: 0.9, sodium: 185, cholesterol: 0, potassium: 495, vitA: 61, vitC: 96.7, vitD: 0, vitE: 0.7, vitK: 218, vitB6: 0.28, vitB12: 0, folate: 94 },
+    { id: 'vg_corn', name: 'Sweet Corn (cooked)', category: 'Vegetables', unit: '1 cup (154g)', calories: 143, protein: 5.1, carbs: 31, sugar: 6.8, fiber: 3.6, fat: 2.2, satFat: 0.4, sodium: 2, cholesterol: 0, potassium: 326, vitA: 19, vitC: 8.5, vitD: 0, vitE: 0.1, vitK: 0.5, vitB6: 0.22, vitB12: 0, folate: 35 },
+    { id: 'vg_edamame', name: 'Edamame (shelled, salted)', category: 'Vegetables', unit: '1 cup (155g)', calories: 188, protein: 18.5, carbs: 13.8, sugar: 3.4, fiber: 8.1, fat: 8.1, satFat: 1, sodium: 290, cholesterol: 0, potassium: 676, vitA: 23, vitC: 9.5, vitD: 0, vitE: 1.1, vitK: 41.4, vitB6: 0.16, vitB12: 0, folate: 482 },
+
+    // Grains & Bakery (9)
+    { id: 'gr_oats', name: 'Rolled Oats (cooked)', category: 'Grains', unit: '1 cup (234g)', calories: 166, protein: 5.9, carbs: 28, sugar: 0.6, fiber: 4, fat: 3.6, satFat: 0.7, sodium: 9, cholesterol: 0, potassium: 164, vitA: 0, vitC: 0, vitD: 0, vitE: 0.2, vitK: 0.7, vitB6: 0.01, vitB12: 0, folate: 14 },
+    { id: 'gr_wwbread', name: 'Whole Wheat Bread', category: 'Grains', unit: '2 slices (64g)', calories: 160, protein: 8, carbs: 28, sugar: 4, fiber: 4, fat: 2, satFat: 0.4, sodium: 280, cholesterol: 0, potassium: 160, vitA: 0, vitC: 0, vitD: 0, vitE: 0.5, vitK: 5.0, vitB6: 0.14, vitB12: 0, folate: 28 },
+    { id: 'gr_brownrice', name: 'Brown Rice (cooked)', category: 'Grains', unit: '1 cup (195g)', calories: 216, protein: 5, carbs: 45, sugar: 0.7, fiber: 3.5, fat: 1.8, satFat: 0.4, sodium: 10, cholesterol: 0, potassium: 154, vitA: 0, vitC: 0, vitD: 0, vitE: 0.1, vitK: 1.2, vitB6: 0.28, vitB12: 0, folate: 18 },
+    { id: 'gr_quinoa', name: 'Quinoa (cooked)', category: 'Grains', unit: '1 cup (185g)', calories: 222, protein: 8.1, carbs: 39, sugar: 1.6, fiber: 5.2, fat: 3.6, satFat: 0.4, sodium: 13, cholesterol: 0, potassium: 318, vitA: 1, vitC: 0, vitD: 0, vitE: 1.2, vitK: 0, vitB6: 0.23, vitB12: 0, folate: 78 },
+    { id: 'gr_sourdough', name: 'Sourdough Toast', category: 'Grains', unit: '1 thick slice (56g)', calories: 150, protein: 5.5, carbs: 29, sugar: 1, fiber: 1.4, fat: 0.8, satFat: 0.2, sodium: 320, cholesterol: 0, potassium: 70, vitA: 0, vitC: 0, vitD: 0, vitE: 0.1, vitK: 1.1, vitB6: 0.05, vitB12: 0, folate: 70 },
+    { id: 'gr_wwpasta', name: 'Whole Wheat Pasta (cooked)', category: 'Grains', unit: '1 cup (140g)', calories: 174, protein: 7.5, carbs: 37, sugar: 1.1, fiber: 6.3, fat: 0.8, satFat: 0.1, sodium: 4, cholesterol: 0, potassium: 62, vitA: 0, vitC: 0, vitD: 0, vitE: 0.4, vitK: 0.8, vitB6: 0.11, vitB12: 0, folate: 10 },
+    { id: 'gr_bagel', name: 'Multigrain Bagel', category: 'Grains', unit: '1 bagel (105g)', calories: 280, protein: 11, carbs: 53, sugar: 6, fiber: 5, fat: 2.5, satFat: 0.5, sodium: 430, cholesterol: 0, potassium: 165, vitA: 0, vitC: 0, vitD: 0, vitE: 0.3, vitK: 3.2, vitB6: 0.12, vitB12: 0, folate: 95 },
+    { id: 'gr_tortilla', name: 'Corn Tortillas', category: 'Grains', unit: '2 tortillas (52g)', calories: 114, protein: 3, carbs: 24, sugar: 0.5, fiber: 3.3, fat: 1.5, satFat: 0.2, sodium: 24, cholesterol: 0, potassium: 98, vitA: 0, vitC: 0, vitD: 0, vitE: 0.1, vitK: 0.5, vitB6: 0.08, vitB12: 0, folate: 3 },
+    { id: 'gr_granola', name: 'Honey Oat Granola', category: 'Grains', unit: '½ cup (55g)', calories: 240, protein: 5.5, carbs: 36, sugar: 12, fiber: 4, fat: 8.5, satFat: 1.5, sodium: 95, cholesterol: 0, potassium: 185, vitA: 0, vitC: 0.5, vitD: 0, vitE: 1.8, vitK: 2.5, vitB6: 0.08, vitB12: 0, folate: 18 },
+
+    // Proteins (10)
+    { id: 'pr_chicken', name: 'Grilled Chicken Breast', category: 'Proteins', unit: '120g cooked', calories: 198, protein: 37, carbs: 0, sugar: 0, fiber: 0, fat: 4.3, satFat: 1.2, sodium: 220, cholesterol: 102, potassium: 310, vitA: 7, vitC: 0, vitD: 0.1, vitE: 0.3, vitK: 0.4, vitB6: 0.72, vitB12: 0.38, folate: 5 },
+    { id: 'pr_salmon', name: 'Baked Salmon Fillet', category: 'Proteins', unit: '140g cooked', calories: 288, protein: 31, carbs: 0, sugar: 0, fiber: 0, fat: 17.3, satFat: 3.4, sodium: 185, cholesterol: 78, potassium: 515, vitA: 96, vitC: 0, vitD: 14.2, vitE: 1.6, vitK: 0.6, vitB6: 0.9, vitB12: 4.0, folate: 36 },
+    { id: 'pr_eggs', name: 'Eggs (large, boiled/poached)', category: 'Proteins', unit: '2 large (100g)', calories: 155, protein: 12.6, carbs: 1.1, sugar: 1.1, fiber: 0, fat: 10.6, satFat: 3.3, sodium: 124, cholesterol: 373, potassium: 126, vitA: 149, vitC: 0, vitD: 2.2, vitE: 1.0, vitK: 0.3, vitB6: 0.12, vitB12: 1.11, folate: 44 },
+    { id: 'pr_tofu', name: 'Firm Tofu (pan-seared)', category: 'Proteins', unit: '120g', calories: 173, protein: 18, carbs: 3.2, sugar: 0.7, fiber: 2.3, fat: 10.4, satFat: 1.5, sodium: 18, cholesterol: 0, potassium: 284, vitA: 0, vitC: 0.2, vitD: 0, vitE: 0.1, vitK: 3.6, vitB6: 0.11, vitB12: 0, folate: 35 },
+    { id: 'pr_tuna', name: 'Canned Tuna (in water)', category: 'Proteins', unit: '1 small can (113g)', calories: 131, protein: 28.9, carbs: 0, sugar: 0, fiber: 0, fat: 1, satFat: 0.3, sodium: 320, cholesterol: 42, potassium: 268, vitA: 19, vitC: 0, vitD: 1.9, vitE: 0.5, vitK: 0.1, vitB6: 0.39, vitB12: 3.38, folate: 5 },
+    { id: 'pr_turkey', name: 'Lean Ground Turkey (93%)', category: 'Proteins', unit: '115g cooked', calories: 195, protein: 26, carbs: 0, sugar: 0, fiber: 0, fat: 9.5, satFat: 2.6, sodium: 190, cholesterol: 88, potassium: 295, vitA: 0, vitC: 0, vitD: 0.2, vitE: 0.3, vitK: 0, vitB6: 0.58, vitB12: 1.05, folate: 9 },
+    { id: 'pr_lentils', name: 'Cooked Brown Lentils', category: 'Proteins', unit: '1 cup (198g)', calories: 230, protein: 17.9, carbs: 40, sugar: 3.6, fiber: 15.6, fat: 0.8, satFat: 0.1, sodium: 4, cholesterol: 0, potassium: 731, vitA: 1, vitC: 3.0, vitD: 0, vitE: 0.2, vitK: 3.4, vitB6: 0.35, vitB12: 0, folate: 358 },
+    { id: 'pr_blackbeans', name: 'Black Beans (cooked)', category: 'Proteins', unit: '1 cup (172g)', calories: 227, protein: 15.2, carbs: 41, sugar: 0.6, fiber: 15, fat: 0.9, satFat: 0.2, sodium: 2, cholesterol: 0, potassium: 611, vitA: 1, vitC: 0, vitD: 0, vitE: 0.1, vitK: 5.7, vitB6: 0.12, vitB12: 0, folate: 256 },
+    { id: 'pr_chickpeas', name: 'Chickpeas (cooked)', category: 'Proteins', unit: '1 cup (164g)', calories: 269, protein: 14.5, carbs: 45, sugar: 7.9, fiber: 12.5, fat: 4.2, satFat: 0.4, sodium: 11, cholesterol: 0, potassium: 477, vitA: 2, vitC: 2.1, vitD: 0, vitE: 0.6, vitK: 6.6, vitB6: 0.23, vitB12: 0, folate: 282 },
+    { id: 'pr_peanutbutter', name: 'Peanut Butter (natural)', category: 'Proteins', unit: '2 tbsp (32g)', calories: 190, protein: 8, carbs: 6, sugar: 2, fiber: 2, fat: 16, satFat: 2.2, sodium: 135, cholesterol: 0, potassium: 189, vitA: 0, vitC: 0, vitD: 0, vitE: 2.9, vitK: 0.2, vitB6: 0.14, vitB12: 0, folate: 24 },
+
+    // Dairy & Alternatives (7)
+    { id: 'da_greekyogurt', name: 'Plain Greek Yogurt (2%)', category: 'Dairy', unit: '¾ cup (170g)', calories: 124, protein: 17, carbs: 6.7, sugar: 6.7, fiber: 0, fat: 3.3, satFat: 2.1, sodium: 58, cholesterol: 15, potassium: 240, vitA: 42, vitC: 0.8, vitD: 1.2, vitE: 0.1, vitK: 0.3, vitB6: 0.09, vitB12: 0.88, folate: 15 },
+    { id: 'da_wholemilk', name: 'Whole Milk (3.25%)', category: 'Dairy', unit: '1 cup (244ml)', calories: 149, protein: 7.7, carbs: 11.7, sugar: 12.3, fiber: 0, fat: 7.9, satFat: 4.6, sodium: 105, cholesterol: 24, potassium: 322, vitA: 112, vitC: 0, vitD: 3.2, vitE: 0.2, vitK: 0.7, vitB6: 0.09, vitB12: 1.1, folate: 12 },
+    { id: 'da_almondmilk', name: 'Unsweetened Almond Milk', category: 'Dairy', unit: '1 cup (240ml)', calories: 30, protein: 1, carbs: 1, sugar: 0, fiber: 0.5, fat: 2.5, satFat: 0, sodium: 150, cholesterol: 0, potassium: 160, vitA: 150, vitC: 0, vitD: 2.5, vitE: 7.5, vitK: 0, vitB6: 0, vitB12: 0, folate: 0 },
+    { id: 'da_cheddar', name: 'Cheddar Cheese', category: 'Dairy', unit: '30g slice', calories: 121, protein: 7.5, carbs: 0.4, sugar: 0.1, fiber: 0, fat: 10, satFat: 6, sodium: 190, cholesterol: 30, potassium: 23, vitA: 80, vitC: 0, vitD: 0.2, vitE: 0.2, vitK: 0.8, vitB6: 0.02, vitB12: 0.25, folate: 6 },
+    { id: 'da_cottage', name: 'Cottage Cheese (2%)', category: 'Dairy', unit: '1 cup (226g)', calories: 183, protein: 23.5, carbs: 9.7, sugar: 9.2, fiber: 0, fat: 5.1, satFat: 2.8, sodium: 690, cholesterol: 27, potassium: 190, vitA: 59, vitC: 0, vitD: 0.1, vitE: 0.1, vitK: 0, vitB6: 0.13, vitB12: 0.97, folate: 27 },
+    { id: 'da_mozzarella', name: 'Mozzarella String Cheese', category: 'Dairy', unit: '1 stick (28g)', calories: 80, protein: 7, carbs: 1, sugar: 0, fiber: 0, fat: 6, satFat: 3.5, sodium: 180, cholesterol: 15, potassium: 22, vitA: 68, vitC: 0, vitD: 0.1, vitE: 0.1, vitK: 0.6, vitB6: 0.01, vitB12: 0.32, folate: 3 },
+    { id: 'da_kefir', name: 'Plain Kefir', category: 'Dairy', unit: '1 cup (243ml)', calories: 110, protein: 11, carbs: 12, sugar: 11, fiber: 0, fat: 2, satFat: 1.5, sodium: 125, cholesterol: 10, potassium: 399, vitA: 95, vitC: 0.5, vitD: 2.5, vitE: 0.1, vitK: 0.4, vitB6: 0.12, vitB12: 0.7, folate: 29 },
+
+    // Common Meals (10)
+    { id: 'ml_caesar', name: 'Chicken Caesar Salad', category: 'Meals', unit: '1 bowl (320g)', calories: 470, protein: 34, carbs: 18, sugar: 4, fiber: 4, fat: 29, satFat: 6.5, sodium: 890, cholesterol: 85, potassium: 540, vitA: 240, vitC: 14, vitD: 0.8, vitE: 2.2, vitK: 95, vitB6: 0.65, vitB12: 0.75, folate: 110 },
+    { id: 'ml_oatmealberries', name: 'Oatmeal with Berries & Chia', category: 'Meals', unit: '1 bowl (310g)', calories: 310, protein: 10, carbs: 50, sugar: 11, fiber: 10.5, fat: 8, satFat: 1.2, sodium: 25, cholesterol: 0, potassium: 320, vitA: 15, vitC: 22, vitD: 0, vitE: 1.4, vitK: 24, vitB6: 0.14, vitB12: 0, folate: 45 },
+    { id: 'ml_avotoast', name: 'Avocado Toast with Egg', category: 'Meals', unit: '1 slice + 1 egg', calories: 295, protein: 12.5, carbs: 26, sugar: 2, fiber: 6.5, fat: 16, satFat: 3.5, sodium: 380, cholesterol: 186, potassium: 480, vitA: 80, vitC: 7.5, vitD: 1.1, vitE: 2.2, vitK: 17, vitB6: 0.26, vitB12: 0.55, folate: 92 },
+    { id: 'ml_turkeysandwich', name: 'Turkey & Cheese Sandwich', category: 'Meals', unit: '1 sandwich', calories: 410, protein: 28, carbs: 34, sugar: 5, fiber: 4.5, fat: 17, satFat: 6.2, sodium: 840, cholesterol: 62, potassium: 340, vitA: 95, vitC: 6, vitD: 0.3, vitE: 1.1, vitK: 22, vitB6: 0.45, vitB12: 0.95, folate: 58 },
+    { id: 'ml_stirfry', name: 'Veggie & Tofu Stir-Fry', category: 'Meals', unit: '1 plate (340g)', calories: 360, protein: 21, carbs: 34, sugar: 9, fiber: 7, fat: 15, satFat: 2.2, sodium: 720, cholesterol: 0, potassium: 680, vitA: 220, vitC: 68, vitD: 0, vitE: 2.8, vitK: 85, vitB6: 0.38, vitB12: 0, folate: 125 },
+    { id: 'ml_pizza', name: 'Margherita Pizza', category: 'Meals', unit: '2 slices (215g)', calories: 520, protein: 21, carbs: 64, sugar: 7, fiber: 3.6, fat: 20, satFat: 8.8, sodium: 960, cholesterol: 42, potassium: 310, vitA: 145, vitC: 14, vitD: 0.4, vitE: 1.5, vitK: 18, vitB6: 0.16, vitB12: 0.65, folate: 128 },
+    { id: 'ml_burger', name: 'Classic Cheeseburger', category: 'Meals', unit: '1 burger (200g)', calories: 540, protein: 29, carbs: 40, sugar: 8, fiber: 2.5, fat: 29, satFat: 11.5, sodium: 980, cholesterol: 82, potassium: 330, vitA: 95, vitC: 4, vitD: 0.5, vitE: 0.8, vitK: 16, vitB6: 0.36, vitB12: 2.1, folate: 64 },
+    { id: 'ml_burritobowl', name: 'Beef Burrito Bowl', category: 'Meals', unit: '1 bowl (430g)', calories: 630, protein: 35, carbs: 66, sugar: 5, fiber: 11, fat: 24, satFat: 8, sodium: 1050, cholesterol: 75, potassium: 820, vitA: 110, vitC: 26, vitD: 0.4, vitE: 2.0, vitK: 28, vitB6: 0.52, vitB12: 1.8, folate: 195 },
+    { id: 'ml_pokebowl', name: 'Salmon Poke Bowl', category: 'Meals', unit: '1 bowl (380g)', calories: 510, protein: 29, carbs: 56, sugar: 8, fiber: 6, fat: 18, satFat: 3.2, sodium: 790, cholesterol: 52, potassium: 690, vitA: 140, vitC: 18, vitD: 9.5, vitE: 2.6, vitK: 35, vitB6: 0.68, vitB12: 2.8, folate: 88 },
+    { id: 'ml_tomatosoup', name: 'Tomato Basil Soup', category: 'Meals', unit: '1½ cups (360ml)', calories: 190, protein: 5, carbs: 26, sugar: 14, fiber: 4, fat: 7.5, satFat: 3.2, sodium: 680, cholesterol: 12, potassium: 510, vitA: 135, vitC: 24, vitD: 0.2, vitE: 1.6, vitK: 14, vitB6: 0.18, vitB12: 0.12, folate: 26 },
+
+    // Snacks & Sweets (9)
+    { id: 'sn_almonds', name: 'Raw Almonds', category: 'Snacks', unit: '1 small handful (28g)', calories: 164, protein: 6, carbs: 6.1, sugar: 1.2, fiber: 3.5, fat: 14.2, satFat: 1.1, sodium: 0, cholesterol: 0, potassium: 208, vitA: 0, vitC: 0, vitD: 0, vitE: 7.3, vitK: 0, vitB6: 0.04, vitB12: 0, folate: 12 },
+    { id: 'sn_mixednuts', name: 'Mixed Nuts (salted)', category: 'Snacks', unit: '28g', calories: 173, protein: 5, carbs: 6, sugar: 1.4, fiber: 2, fat: 15.4, satFat: 2.2, sodium: 115, cholesterol: 0, potassium: 182, vitA: 0, vitC: 0.1, vitD: 0, vitE: 3.1, vitK: 3.8, vitB6: 0.09, vitB12: 0, folate: 16 },
+    { id: 'sn_darkchoc', name: 'Dark Chocolate (70% cacao)', category: 'Snacks', unit: '3 squares (30g)', calories: 170, protein: 2.2, carbs: 14, sugar: 7.2, fiber: 3.3, fat: 12, satFat: 7.2, sodium: 6, cholesterol: 0, potassium: 215, vitA: 1, vitC: 0, vitD: 0, vitE: 0.2, vitK: 2.2, vitB6: 0.01, vitB12: 0.08, folate: 3 },
+    { id: 'sn_hummus', name: 'Classic Hummus', category: 'Snacks', unit: '3 tbsp (45g)', calories: 105, protein: 3.6, carbs: 6.4, sugar: 0.5, fiber: 2.7, fat: 7.6, satFat: 1.1, sodium: 195, cholesterol: 0, potassium: 102, vitA: 1, vitC: 0, vitD: 0, vitE: 0.6, vitK: 4.5, vitB6: 0.09, vitB12: 0, folate: 37 },
+    { id: 'sn_popcorn', name: 'Popcorn (air-popped)', category: 'Snacks', unit: '3 cups (24g)', calories: 93, protein: 3.1, carbs: 18.6, sugar: 0.2, fiber: 3.5, fat: 1.1, satFat: 0.2, sodium: 2, cholesterol: 0, potassium: 79, vitA: 2, vitC: 0, vitD: 0, vitE: 0.1, vitK: 0.3, vitB6: 0.04, vitB12: 0, folate: 7 },
+    { id: 'sn_chips', name: 'Potato Chips (salted)', category: 'Snacks', unit: '1 small bag (28g)', calories: 152, protein: 2, carbs: 15, sugar: 0.2, fiber: 1.2, fat: 9.8, satFat: 1, sodium: 170, cholesterol: 0, potassium: 336, vitA: 0, vitC: 6.0, vitD: 0, vitE: 1.8, vitK: 6.2, vitB6: 0.19, vitB12: 0, folate: 13 },
+    { id: 'sn_granolabar', name: 'Chewy Granola Bar', category: 'Snacks', unit: '1 bar (35g)', calories: 145, protein: 2.8, carbs: 24, sugar: 9.5, fiber: 2, fat: 4.5, satFat: 1.5, sodium: 105, cholesterol: 0, potassium: 75, vitA: 12, vitC: 0, vitD: 0, vitE: 0.7, vitK: 1.5, vitB6: 0.06, vitB12: 0, folate: 15 },
+    { id: 'sn_trailmix', name: 'Trail Mix (fruit & nut)', category: 'Snacks', unit: '¼ cup (38g)', calories: 175, protein: 5, carbs: 18, sugar: 10.5, fiber: 2.5, fat: 10.5, satFat: 2, sodium: 85, cholesterol: 0, potassium: 240, vitA: 2, vitC: 0.4, vitD: 0, vitE: 2.8, vitK: 3.2, vitB6: 0.08, vitB12: 0, folate: 18 },
+    { id: 'sn_parfait', name: 'Berry Greek Yogurt Parfait', category: 'Snacks', unit: '1 cup (220g)', calories: 215, protein: 14, carbs: 29, sugar: 16, fiber: 3.5, fat: 4.8, satFat: 2.2, sodium: 78, cholesterol: 12, potassium: 295, vitA: 45, vitC: 14, vitD: 1.1, vitE: 0.8, vitK: 8.5, vitB6: 0.12, vitB12: 0.72, folate: 24 },
+
+    // Drinks (7)
+    { id: 'dr_coffee', name: 'Black Coffee (brewed)', category: 'Drinks', unit: '1 cup (240ml)', calories: 2, protein: 0.3, carbs: 0, sugar: 0, fiber: 0, fat: 0, satFat: 0, sodium: 5, cholesterol: 0, potassium: 116, vitA: 0, vitC: 0, vitD: 0, vitE: 0, vitK: 0.2, vitB6: 0, vitB12: 0, folate: 5 },
+    { id: 'dr_latte', name: 'Caffè Latte (2% milk)', category: 'Drinks', unit: '1 medium (355ml)', calories: 150, protein: 10, carbs: 15, sugar: 14, fiber: 0, fat: 5.5, satFat: 3.5, sodium: 135, cholesterol: 20, potassium: 440, vitA: 135, vitC: 0, vitD: 3.6, vitE: 0.2, vitK: 0.5, vitB6: 0.1, vitB12: 1.35, folate: 14 },
+    { id: 'dr_greentea', name: 'Green Tea (unsweetened)', category: 'Drinks', unit: '1 cup (240ml)', calories: 0, protein: 0, carbs: 0, sugar: 0, fiber: 0, fat: 0, satFat: 0, sodium: 2, cholesterol: 0, potassium: 20, vitA: 0, vitC: 0, vitD: 0, vitE: 0, vitK: 0, vitB6: 0, vitB12: 0, folate: 0 },
+    { id: 'dr_oj', name: 'Orange Juice (100%)', category: 'Drinks', unit: '1 cup (240ml)', calories: 112, protein: 1.7, carbs: 25.8, sugar: 20.8, fiber: 0.5, fat: 0.5, satFat: 0.1, sodium: 2, cholesterol: 0, potassium: 496, vitA: 24, vitC: 124, vitD: 0, vitE: 0.1, vitK: 0.2, vitB6: 0.1, vitB12: 0, folate: 74 },
+    { id: 'dr_sparkling', name: 'Sparkling Water', category: 'Drinks', unit: '1 can (355ml)', calories: 0, protein: 0, carbs: 0, sugar: 0, fiber: 0, fat: 0, satFat: 0, sodium: 0, cholesterol: 0, potassium: 0, vitA: 0, vitC: 0, vitD: 0, vitE: 0, vitK: 0, vitB6: 0, vitB12: 0, folate: 0 },
+    { id: 'dr_smoothie', name: 'Mixed Berry Smoothie', category: 'Drinks', unit: '1 glass (350ml)', calories: 220, protein: 8, carbs: 42, sugar: 29, fiber: 5, fat: 2.5, satFat: 0.8, sodium: 65, cholesterol: 5, potassium: 470, vitA: 45, vitC: 62, vitD: 0.4, vitE: 1.2, vitK: 22, vitB6: 0.22, vitB12: 0.25, folate: 42 },
+    { id: 'dr_cola', name: 'Regular Cola Soda', category: 'Drinks', unit: '1 can (355ml)', calories: 140, protein: 0, carbs: 39, sugar: 39, fiber: 0, fat: 0, satFat: 0, sodium: 45, cholesterol: 0, potassium: 0, vitA: 0, vitC: 0, vitD: 0, vitE: 0, vitK: 0, vitB6: 0, vitB12: 0, folate: 0 }
+  ];
+
+  const GOAL_PRESETS = {
+    balanced: {
+      label: 'Balanced Wellness',
+      desc: 'Everyday maintenance · 2000 kcal',
+      values: { calories: 2000, protein: 75, carbs: 250, sugar: 50, fiber: 30, fat: 65, satFat: 20, sodium: 2300, cholesterol: 300, potassium: 3400, waterMl: 2000, glassSizeMl: 250 }
+    },
+    heart: {
+      label: 'Heart-Smart / Low Sodium',
+      desc: 'Lower salt & sat fat · 1800 kcal',
+      values: { calories: 1800, protein: 80, carbs: 210, sugar: 35, fiber: 35, fat: 55, satFat: 14, sodium: 1500, cholesterol: 200, potassium: 3800, waterMl: 2250, glassSizeMl: 250 }
+    },
+    protein: {
+      label: 'Higher Protein',
+      desc: 'Active / strength focus · 2200 kcal',
+      values: { calories: 2200, protein: 130, carbs: 230, sugar: 40, fiber: 32, fat: 70, satFat: 20, sodium: 2300, cholesterol: 300, potassium: 3600, waterMl: 2500, glassSizeMl: 250 }
+    },
+    lighter: {
+      label: 'Lighter Deficit',
+      desc: 'Gentle weight goal · 1600 kcal',
+      values: { calories: 1600, protein: 90, carbs: 165, sugar: 30, fiber: 28, fat: 50, satFat: 15, sodium: 2000, cholesterol: 250, potassium: 3200, waterMl: 2250, glassSizeMl: 250 }
+    }
+  };
+
+  const VITAMIN_KEYS = ['vitA', 'vitC', 'vitD', 'vitE', 'vitK', 'vitB6', 'vitB12', 'folate'];
+  const VITAMIN_META = {
+    vitA:   { label: 'Vitamin A',   short: 'Vit A',  unit: 'mcg', dv: 900,  decimals: 0, color: '#f97316' },
+    vitC:   { label: 'Vitamin C',   short: 'Vit C',  unit: 'mg',  dv: 90,   decimals: 1, color: '#f59e0b' },
+    vitD:   { label: 'Vitamin D',   short: 'Vit D',  unit: 'mcg', dv: 20,   decimals: 1, color: '#eab308' },
+    vitE:   { label: 'Vitamin E',   short: 'Vit E',  unit: 'mg',  dv: 15,   decimals: 1, color: '#10b981' },
+    vitK:   { label: 'Vitamin K',   short: 'Vit K',  unit: 'mcg', dv: 120,  decimals: 1, color: '#059669' },
+    vitB6:  { label: 'Vitamin B6',  short: 'B6',     unit: 'mg',  dv: 1.7,  decimals: 2, color: '#6366f1' },
+    vitB12: { label: 'Vitamin B12', short: 'B12',    unit: 'mcg', dv: 2.4,  decimals: 2, color: '#8b5cf6' },
+    folate: { label: 'Folate (B9)', short: 'Folate', unit: 'mcg', dv: 400,  decimals: 0, color: '#0ea5e9' }
+  };
+  const DEFAULT_VIT_GOALS = { vitA: 900, vitC: 90, vitD: 20, vitE: 15, vitK: 120, vitB6: 1.7, vitB12: 2.4, folate: 400 };
+
+  const NUTRIENT_META = {
+    calories:    { label: 'Calories', unit: 'kcal', type: 'cap', color: '#00a87e', bg: 'var(--emerald-soft)', decimals: 0 },
+    protein:     { label: 'Protein', unit: 'g', type: 'goal', color: '#6366f1', bg: 'var(--indigo-soft)', decimals: 1 },
+    carbs:       { label: 'Carbs', unit: 'g', type: 'neutral', color: '#0ea5e9', bg: 'var(--sky-soft)', decimals: 1 },
+    sugar:       { label: 'Sugar', unit: 'g', type: 'limit', color: '#f59e0b', bg: 'var(--amber-soft)', decimals: 1 },
+    fiber:       { label: 'Fiber', unit: 'g', type: 'goal', color: '#00a87e', bg: 'var(--emerald-soft)', decimals: 1 },
+    fat:         { label: 'Total Fat', unit: 'g', type: 'neutral', color: '#8b5cf6', bg: 'var(--indigo-soft)', decimals: 1 },
+    satFat:      { label: 'Sat. Fat', unit: 'g', type: 'limit', color: '#f97316', bg: 'var(--amber-soft)', decimals: 1 },
+    sodium:      { label: 'Sodium', unit: 'mg', type: 'limit', color: '#ef4444', bg: 'var(--coral-soft)', decimals: 0 },
+    cholesterol: { label: 'Cholesterol', unit: 'mg', type: 'limit', color: '#ec4899', bg: 'var(--pink-soft)', decimals: 0 },
+    potassium:   { label: 'Potassium', unit: 'mg', type: 'goal', color: '#0d9488', bg: 'var(--emerald-soft)', decimals: 0 }
+  };
+
+  const TREND_METRICS = [
+    { key: 'calories', label: 'Calories', unit: 'kcal', type: 'cap', color: '#00a87e' },
+    { key: 'sugar', label: 'Sugar', unit: 'g', type: 'limit', color: '#f59e0b' },
+    { key: 'sodium', label: 'Sodium', unit: 'mg', type: 'limit', color: '#ef4444' },
+    { key: 'fiber', label: 'Fiber', unit: 'g', type: 'goal', color: '#10b981' },
+    { key: 'fat', label: 'Total Fat', unit: 'g', type: 'neutral', color: '#8b5cf6' },
+    { key: 'satFat', label: 'Sat. Fat', unit: 'g', type: 'limit', color: '#f97316' },
+    { key: 'protein', label: 'Protein', unit: 'g', type: 'goal', color: '#6366f1' },
+    { key: 'carbs', label: 'Carbs', unit: 'g', type: 'neutral', color: '#0ea5e9' },
+    { key: 'waterMl', label: 'Water', unit: 'ml', type: 'water', color: '#0ea5e9' }
+  ];
+
+  // App state
+  let state = {
+    selectedDate: todayStr(),
+    activeView: 'today',
+    addMealTarget: 'Breakfast',
+    selectedCategory: 'All',
+    trendMetric: 'calories',
+    chartMode: 'bar',
+    theme: 'light',
+    expandedEntryIds: {},
+    sampleBannerDismissed: false,
+    isSampleSeeded: false,
+    goals: { ...GOAL_PRESETS.balanced.values, ...DEFAULT_VIT_GOALS },
+    customFoods: [],
+    favorites: ['ml_oatmealberries', 'pr_salmon', 'fr_apple', 'da_greekyogurt'],
+    logs: {}
+  };
+
+  let servingModalCtx = null;
+  let undoBuffer = null;
+  let toastTimer = null;
+  let confirmCallback = null;
+
+  // Utilities
+  function todayStr() { return toDateStr(new Date()); }
+  function toDateStr(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function parseDateStr(str) {
+    const [y, m, d] = (str || todayStr()).split('-').map(Number);
+    return new Date(y, (m || 1) - 1, d || 1);
+  }
+  function addDays(str, delta) {
+    const d = parseDateStr(str);
+    d.setDate(d.getDate() + delta);
+    return toDateStr(d);
+  }
+  function formatPrettyDate(str) {
+    const t = todayStr();
+    if (str === t) return 'Today';
+    if (str === addDays(t, -1)) return 'Yesterday';
+    if (str === addDays(t, 1)) return 'Tomorrow';
+    return parseDateStr(str).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+  }
+  function formatFullDateSub(str) {
+    return parseDateStr(str).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  function formatShortDate(str) {
+    return parseDateStr(str).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric' });
+  }
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function uid() { return 'e_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7); }
+  function num(v) { const n = Number(v); return Number.isFinite(n) && n >= 0 ? n : 0; }
+  function fmt(v, decimals = 1) {
+    const n = num(v);
+    if (decimals === 0) return Math.round(n).toLocaleString();
+    const factor = Math.pow(10, decimals);
+    const rounded = Math.round(n * factor) / factor;
+    return Number.isInteger(rounded) ? rounded.toLocaleString() : rounded.toFixed(decimals).replace(/0+$/, '').replace(/\.$/, '');
+  }
+  function pct(val, goal) {
+    const g = Number(goal);
+    if (!Number.isFinite(g) || g <= 0) return 0;
+    return (num(val) / g) * 100;
+  }
+
+  function getAllFoods() { return [...state.customFoods, ...BUILTIN_FOODS]; }
+  function getFoodById(id) { return getAllFoods().find(f => f.id === id) || null; }
+  function getDayLog(dateStr) {
+    if (!state.logs[dateStr]) state.logs[dateStr] = { entries: [], waterMl: 0 };
+    return state.logs[dateStr];
+  }
+
+  function makeEntry(food, meal, qty = 1, unitOverride = null) {
+    return {
+      id: uid(),
+      foodId: food.id,
+      name: food.name,
+      category: food.category || 'Meals',
+      meal: MEALS.includes(meal) ? meal : 'Snacks',
+      qty: Math.max(0.05, Number(qty) || 1),
+      unit: unitOverride !== null ? unitOverride : food.unit,
+      base: {
+        calories: num(food.calories), protein: num(food.protein), carbs: num(food.carbs),
+        sugar: num(food.sugar), fiber: num(food.fiber), fat: num(food.fat),
+        satFat: num(food.satFat), sodium: num(food.sodium), cholesterol: num(food.cholesterol),
+        potassium: num(food.potassium),
+        vitA: num(food.vitA), vitC: num(food.vitC), vitD: num(food.vitD), vitE: num(food.vitE),
+        vitK: num(food.vitK), vitB6: num(food.vitB6), vitB12: num(food.vitB12), folate: num(food.folate)
+      }
+    };
+  }
+
+  function sumEntries(entries) {
+    const t = { calories: 0, protein: 0, carbs: 0, sugar: 0, fiber: 0, fat: 0, satFat: 0, sodium: 0, cholesterol: 0, potassium: 0, vitA: 0, vitC: 0, vitD: 0, vitE: 0, vitK: 0, vitB6: 0, vitB12: 0, folate: 0 };
+    for (const e of entries || []) {
+      const q = num(e.qty);
+      for (const k of Object.keys(t)) t[k] += num(e.base[k]) * q;
+    }
+    return t;
+  }
+
+  function getDayTotals(dateStr) {
+    const log = state.logs[dateStr];
+    if (!log) return { calories: 0, protein: 0, carbs: 0, sugar: 0, fiber: 0, fat: 0, satFat: 0, sodium: 0, cholesterol: 0, potassium: 0, vitA: 0, vitC: 0, vitD: 0, vitE: 0, vitK: 0, vitB6: 0, vitB12: 0, folate: 0, waterMl: 0, count: 0 };
+    return { ...sumEntries(log.entries), waterMl: num(log.waterMl), count: log.entries.length };
+  }
+
+  function statusFor(key, val, goal) {
+    const p = pct(val, goal);
+    const meta = NUTRIENT_META[key] || { type: 'neutral', color: '#6366f1' };
+    if (meta.type === 'limit' || meta.type === 'cap') {
+      if (p >= 100) return { cls: 'over', label: 'High', color: '#ef4444' };
+      if (p >= 80) return { cls: 'warn', label: 'Watch', color: '#f59e0b' };
+      return { cls: 'good', label: 'Good', color: meta.color };
+    }
+    if (meta.type === 'goal') {
+      if (p >= 100) return { cls: 'good', label: 'Goal Hit', color: '#00a87e' };
+      if (p >= 65) return { cls: 'good', label: 'On Track', color: meta.color };
+      return { cls: '', label: `${Math.round(p)}%`, color: meta.color };
+    }
+    return { cls: p > 110 ? 'warn' : 'good', label: p > 110 ? 'Watch' : 'Good', color: meta.color };
+  }
+
+  function computeWellnessScore(t, g) {
+    if (t.count === 0 && t.waterMl === 0) return { score: 0, label: 'Start logging' };
+    const calP = pct(t.calories, g.calories);
+    const calScore = calP <= 100 ? Math.min(25, calP * 0.25) : Math.max(5, 25 - (calP - 100) * 0.5);
+    const protScore = Math.min(20, pct(t.protein, g.protein) * 0.2);
+    const fibScore = Math.min(20, pct(t.fiber, g.fiber) * 0.2);
+    const waterScore = Math.min(15, pct(t.waterMl, g.waterMl) * 0.15);
+    let limitPenalty = 0;
+    ['sugar', 'sodium', 'satFat'].forEach(k => {
+      const p = pct(t[k], g[k]);
+      if (p > 100) limitPenalty += Math.min(7, (p - 100) * 0.2);
+      else if (p > 85) limitPenalty += 2;
+    });
+    const raw = Math.round(Math.max(10, Math.min(100, calScore + protScore + fibScore + waterScore + (20 - limitPenalty))));
+    const label = raw >= 85 ? 'Thriving' : raw >= 70 ? 'Balanced' : raw >= 50 ? 'On Track' : 'Keep Going';
+    return { score: raw, label };
+  }
+
+  // Theme
+  function applyTheme(theme) {
+    state.theme = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    const metaTheme = document.getElementById('meta-theme-color');
+    if (metaTheme) metaTheme.setAttribute('content', state.theme === 'dark' ? '#0c1017' : '#00a87e');
+    const btn = document.getElementById('theme-toggle-btn');
+    if (btn) {
+      btn.innerHTML = state.theme === 'dark'
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    }
+    const gbtn = document.getElementById('goals-theme-btn');
+    if (gbtn) gbtn.textContent = state.theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+  }
+
+  function toggleTheme() {
+    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    saveState();
+  }
+
+  // Persistence
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        goals: state.goals,
+        customFoods: state.customFoods,
+        favorites: state.favorites,
+        logs: state.logs,
+        theme: state.theme,
+        chartMode: state.chartMode,
+        isSampleSeeded: state.isSampleSeeded,
+        sampleBannerDismissed: state.sampleBannerDismissed
+      }));
+    } catch (err) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return false;
+      state.goals = { ...GOAL_PRESETS.balanced.values, ...DEFAULT_VIT_GOALS, ...(parsed.goals || {}) };
+      state.customFoods = Array.isArray(parsed.customFoods) ? parsed.customFoods : [];
+      state.favorites = Array.isArray(parsed.favorites) ? parsed.favorites : [];
+      state.logs = parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {};
+      // Safe migration: backfill missing vitamin fields on older saved entries from BUILTIN_FOODS
+      Object.values(state.logs).forEach(dayLog => {
+        if (!dayLog || !Array.isArray(dayLog.entries)) return;
+        dayLog.entries.forEach(entry => {
+          if (!entry || !entry.base) return;
+          const match = BUILTIN_FOODS.find(f => f.id === entry.foodId);
+          VITAMIN_KEYS.forEach(vk => {
+            if (entry.base[vk] === undefined || entry.base[vk] === null) {
+              entry.base[vk] = match ? num(match[vk]) : 0;
+            }
+          });
+        });
+      });
+      state.theme = parsed.theme === 'dark' ? 'dark' : 'light';
+      state.chartMode = parsed.chartMode === 'area' ? 'area' : 'bar';
+      state.isSampleSeeded = Boolean(parsed.isSampleSeeded);
+      state.sampleBannerDismissed = Boolean(parsed.sampleBannerDismissed);
+      return true;
+    } catch (err) { return false; }
+  }
+
+  // Sample realistic 7-day data
+  function buildSampleLogs() {
+    const t = todayStr();
+    const byId = id => BUILTIN_FOODS.find(f => f.id === id);
+    const logs = {};
+    const add = (date, meal, id, qty = 1) => {
+      const f = byId(id); if (!f) return;
+      if (!logs[date]) logs[date] = { entries: [], waterMl: 0 };
+      logs[date].entries.push(makeEntry(f, meal, qty));
+    };
+
+    add(t, 'Breakfast', 'ml_oatmealberries', 1);
+    add(t, 'Breakfast', 'dr_latte', 1);
+    add(t, 'Lunch', 'ml_turkeysandwich', 1);
+    add(t, 'Lunch', 'fr_apple', 1);
+    add(t, 'Snacks', 'da_greekyogurt', 1);
+    add(t, 'Snacks', 'sn_almonds', 1);
+    add(t, 'Dinner', 'pr_salmon', 1);
+    add(t, 'Dinner', 'gr_brownrice', 0.75);
+    add(t, 'Dinner', 'vg_broccoli', 1);
+    add(t, 'Dinner', 'dr_sparkling', 1);
+    if (logs[t]) logs[t].waterMl = 1250;
+
+    const d1 = addDays(t, -1);
+    add(d1, 'Breakfast', 'ml_avotoast', 1); add(d1, 'Breakfast', 'dr_coffee', 1);
+    add(d1, 'Lunch', 'ml_caesar', 1); add(d1, 'Snacks', 'fr_banana', 1); add(d1, 'Snacks', 'sn_darkchoc', 1);
+    add(d1, 'Dinner', 'ml_stirfry', 1); add(d1, 'Dinner', 'gr_quinoa', 1);
+    if (logs[d1]) logs[d1].waterMl = 2000;
+
+    const d2 = addDays(t, -2);
+    add(d2, 'Breakfast', 'gr_oats', 1); add(d2, 'Breakfast', 'fr_blueberries', 1);
+    add(d2, 'Lunch', 'ml_burritobowl', 1); add(d2, 'Snacks', 'sn_hummus', 1); add(d2, 'Snacks', 'vg_carrots', 1);
+    add(d2, 'Dinner', 'pr_chicken', 1); add(d2, 'Dinner', 'vg_sweetpotato', 1); add(d2, 'Dinner', 'dr_cola', 1);
+    if (logs[d2]) logs[d2].waterMl = 1500;
+
+    const d3 = addDays(t, -3);
+    add(d3, 'Breakfast', 'pr_eggs', 1); add(d3, 'Breakfast', 'gr_wwbread', 1); add(d3, 'Breakfast', 'dr_oj', 1);
+    add(d3, 'Lunch', 'ml_tomatosoup', 1); add(d3, 'Lunch', 'gr_sourdough', 1);
+    add(d3, 'Snacks', 'sn_parfait', 1); add(d3, 'Dinner', 'ml_pizza', 1); add(d3, 'Dinner', 'vg_spinach', 1);
+    if (logs[d3]) logs[d3].waterMl = 1750;
+
+    const d4 = addDays(t, -4);
+    add(d4, 'Breakfast', 'dr_smoothie', 1); add(d4, 'Lunch', 'ml_pokebowl', 1);
+    add(d4, 'Snacks', 'sn_popcorn', 1); add(d4, 'Snacks', 'fr_orange', 1);
+    add(d4, 'Dinner', 'pr_lentils', 1); add(d4, 'Dinner', 'vg_brussels', 1);
+    if (logs[d4]) logs[d4].waterMl = 2250;
+
+    const d5 = addDays(t, -5);
+    add(d5, 'Breakfast', 'gr_bagel', 1); add(d5, 'Breakfast', 'pr_peanutbutter', 0.5); add(d5, 'Breakfast', 'dr_latte', 1);
+    add(d5, 'Lunch', 'pr_tuna', 1); add(d5, 'Lunch', 'gr_wwbread', 1);
+    add(d5, 'Snacks', 'sn_mixednuts', 1); add(d5, 'Dinner', 'ml_burger', 1); add(d5, 'Dinner', 'sn_chips', 1);
+    if (logs[d5]) logs[d5].waterMl = 1000;
+
+    const d6 = addDays(t, -6);
+    add(d6, 'Breakfast', 'da_greekyogurt', 1); add(d6, 'Breakfast', 'gr_granola', 1); add(d6, 'Breakfast', 'fr_strawberries', 1);
+    add(d6, 'Lunch', 'pr_chickpeas', 1); add(d6, 'Lunch', 'vg_tomatoes', 1); add(d6, 'Lunch', 'vg_cucumber', 1);
+    add(d6, 'Snacks', 'fr_pear', 1); add(d6, 'Dinner', 'pr_turkey', 1); add(d6, 'Dinner', 'gr_wwpasta', 1); add(d6, 'Dinner', 'vg_broccoli', 1);
+    if (logs[d6]) logs[d6].waterMl = 2000;
+
+    return logs;
+  }
+
+  function loadSampleWeek() {
+    state.logs = buildSampleLogs();
+    state.isSampleSeeded = true;
+    state.sampleBannerDismissed = false;
+    state.expandedEntryIds = {};
+    saveState();
+    renderAll();
+    showToast('Sample week loaded. Edit or clear anytime!');
+  }
+
+  function dismissSampleBanner() {
+    state.sampleBannerDismissed = true;
+    saveState();
+    renderToday();
+  }
+
+  // Toast & Confirm
+  function showToast(msg, actionLabel = null, actionFn = null) {
+    const wrap = document.getElementById('toast-wrap');
+    if (toastTimer) clearTimeout(toastTimer);
+    wrap.innerHTML = '';
+    const el = document.createElement('div');
+    el.className = 'toast';
+    const text = document.createElement('span');
+    text.textContent = msg;
+    el.appendChild(text);
+    if (actionLabel && actionFn) {
+      const btn = document.createElement('button');
+      btn.className = 'toast-action';
+      btn.textContent = actionLabel;
+      btn.onclick = () => { actionFn(); wrap.innerHTML = ''; if (toastTimer) clearTimeout(toastTimer); };
+      el.appendChild(btn);
+    }
+    wrap.appendChild(el);
+    toastTimer = setTimeout(() => { wrap.innerHTML = ''; }, 4800);
+  }
+
+  function confirmAction(title, message, onConfirm) {
+    document.getElementById('confirm-title').textContent = title;
+    document.getElementById('confirm-message').textContent = message;
+    confirmCallback = onConfirm;
+    document.getElementById('confirm-ok-btn').onclick = () => {
+      closeModal('confirm-modal');
+      if (confirmCallback) { const fn = confirmCallback; confirmCallback = null; fn(); }
+    };
+    openModal('confirm-modal');
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  // Navigation
+  function switchView(view) {
+    state.activeView = view;
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+    if (view === 'today') renderToday();
+    if (view === 'add') renderAddView();
+    if (view === 'history') renderHistory();
+    if (view === 'goals') renderGoals();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openQuickAdd(meal) {
+    state.addMealTarget = meal || 'Breakfast';
+    switchView('add');
+    setTimeout(() => { const el = document.getElementById('food-search'); if (el) el.focus(); }, 120);
+  }
+
+  function setSelectedDate(val) { if (!val) return; state.selectedDate = val; renderAll(); }
+  function shiftDate(delta) { state.selectedDate = addDays(state.selectedDate, delta); renderAll(); }
+  function jumpToToday() { state.selectedDate = todayStr(); renderAll(); }
+
+  // Concentric 3-Ring SVG Builder (Samsung Health Style)
+  function renderConcentricRings(t, g) {
+    const size = 214, cx = size / 2, cy = size / 2;
+    const rings = [
+      { r: 92, stroke: 15, val: pct(t.calories, g.calories), color: pct(t.calories, g.calories) >= 100 ? '#ef4444' : (pct(t.calories, g.calories) >= 88 ? '#f59e0b' : '#00a87e'), label: 'Calories' },
+      { r: 72, stroke: 15, val: (Math.min(pct(t.protein, g.protein), 120) + Math.min(pct(t.fiber, g.fiber), 120)) / 2, color: '#6366f1', label: 'Protein & Fiber' },
+      { r: 52, stroke: 15, val: pct(t.waterMl, g.waterMl), color: '#0ea5e9', label: 'Hydration' }
+    ];
+
+    const diff = Math.round(g.calories - t.calories);
+    const svgCircles = rings.map(rg => {
+      const circ = 2 * Math.PI * rg.r;
+      const clamped = Math.min(Math.max(rg.val, 0), 100);
+      const offset = circ - (clamped / 100) * circ;
+      return `
+        <circle cx="${cx}" cy="${cy}" r="${rg.r}" fill="none" stroke="var(--track-bg)" stroke-width="${rg.stroke}" />
+        <circle cx="${cx}" cy="${cy}" r="${rg.r}" fill="none" stroke="${rg.color}" stroke-width="${rg.stroke}"
+          stroke-linecap="round" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"
+          style="transition:stroke-dashoffset 0.55s cubic-bezier(.4,0,.2,1), stroke 0.25s ease;" />
+      `;
+    }).join('');
+
+    return `
+      <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);" role="img" aria-label="Concentric wellness rings">
+        ${svgCircles}
+      </svg>
+      <div class="concentric-center">
+        <div class="concentric-val">${fmt(t.calories, 0)}</div>
+        <div class="concentric-label">kcal</div>
+        <div class="concentric-sub" style="color:${diff < 0 ? 'var(--coral)' : 'var(--text-secondary)'};">
+          ${diff >= 0 ? `${fmt(diff, 0)} left` : `${fmt(Math.abs(diff), 0)} over`}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMiniRing(percent, color) {
+    const size = 44, r = 17, sw = 5;
+    const circ = 2 * Math.PI * r;
+    const offset = circ - (Math.min(Math.max(percent, 0), 100) / 100) * circ;
+    return `
+      <svg class="mini-ring" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);">
+        <circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--track-bg)" stroke-width="${sw}" />
+        <circle cx="22" cy="22" r="${r}" fill="none" stroke="${color}" stroke-width="${sw}"
+          stroke-linecap="round" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"
+          style="transition:stroke-dashoffset .45s ease;" />
+      </svg>
+    `;
+  }
+
+  function renderNutrientBar(key, val, goal, size = '') {
+    const m = NUTRIENT_META[key];
+    const p = pct(val, goal);
+    const st = statusFor(key, val, goal);
+    const badge = st.cls === 'over' ? `<span class="mini-tag over">High</span>`
+      : (st.cls === 'warn' ? `<span class="mini-tag warn">Watch</span>`
+      : (m.type === 'goal' && p >= 100 ? `<span class="mini-tag good">Hit!</span>` : ''));
+
+    return `
+      <div class="nutrient-row">
+        <div class="nutrient-meta">
+          <span class="nutrient-name"><span class="dot" style="background:${st.color};"></span>${esc(m.label)} ${badge}</span>
+          <span class="nutrient-nums"><strong>${fmt(val, m.decimals)}</strong> / ${fmt(goal, m.decimals)}${m.unit} (${Math.round(p)}%)</span>
+        </div>
+        <div class="progress-track ${size}">
+          <div class="progress-fill" style="width:${Math.min(p, 100)}%;background:${st.color};"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function vitStatus(p) {
+    if (p >= 100) return { cls: 'good', label: 'Met!', color: '#00a87e' };
+    if (p >= 50) return { cls: 'indigo', label: 'On Track', color: '#6366f1' };
+    return { cls: 'warn', label: 'Low', color: '#f59e0b' };
+  }
+
+  function renderVitaminMiniGrid(totals) {
+    return VITAMIN_KEYS.map(vk => {
+      const m = VITAMIN_META[vk];
+      const val = num(totals[vk]);
+      const goal = num(state.goals[vk] || m.dv);
+      const p = pct(val, goal);
+      const st = vitStatus(p);
+      return `
+        <div class="vit-mini">
+          <div class="vit-mini-top"><strong>${m.short}</strong><span style="color:${st.color};">${Math.round(p)}%</span></div>
+          <div class="vit-mini-num">${fmt(val, m.decimals)} / ${fmt(goal, m.decimals)}${m.unit}</div>
+          <div class="progress-track sm"><div class="progress-fill" style="width:${Math.min(p, 100)}%;background:${st.color};"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // TODAY VIEW
+  function renderToday() {
+    const d = state.selectedDate;
+    document.getElementById('today-heading').textContent = formatPrettyDate(d);
+    document.getElementById('today-subheading').textContent = formatFullDateSub(d);
+    document.getElementById('date-picker').value = d;
+    document.getElementById('jump-today-btn').style.display = d === todayStr() ? 'none' : 'inline-flex';
+
+    // Sample banner
+    const bannerSlot = document.getElementById('sample-banner-slot');
+    bannerSlot.innerHTML = (state.isSampleSeeded && !state.sampleBannerDismissed) ? `
+      <div class="sample-banner">
+        <span><strong>Sample week loaded</strong> so you can explore live concentric rings and 7-day trends right away. Edit, delete, or clear anytime.</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-secondary btn-sm" onclick="confirmAction('Clear all sample logs?', 'This removes all sample food entries and water logs so you can start fresh.', clearLogsOnly)">Clear logs</button>
+          <button class="btn btn-soft btn-sm" onclick="dismissSampleBanner()">Got it</button>
+        </div>
+      </div>
+    ` : '';
+
+    const t = getDayTotals(d);
+    const g = state.goals;
+    const wellness = computeWellnessScore(t, g);
+
+    document.getElementById('wellness-score-badge').innerHTML = `
+      <div class="score-circle">${wellness.score}</div>
+      <div style="line-height:1.15;">
+        <div style="font-size:0.78rem;font-weight:800;">${wellness.label}</div>
+        <div style="font-size:0.68rem;color:var(--text-muted);font-weight:600;">Wellness score</div>
+      </div>
+    `;
+
+    document.getElementById('concentric-ring-slot').innerHTML = renderConcentricRings(t, g);
+
+    const calP = Math.round(pct(t.calories, g.calories));
+    const pfP = Math.round((Math.min(pct(t.protein, g.protein), 100) + Math.min(pct(t.fiber, g.fiber), 100)) / 2);
+    const waterP = Math.round(pct(t.waterMl, g.waterMl));
+    const watchHigh = ['sugar', 'sodium', 'satFat'].filter(k => pct(t[k], g[k]) >= 80).length;
+
+    document.getElementById('hero-stats-slot').innerHTML = `
+      <div class="hero-stat-box">
+        <div class="hero-stat-head"><span class="stat-dot" style="background:var(--emerald);"></span>Energy</div>
+        <div class="hero-stat-num">${fmt(t.calories, 0)} <small>/ ${fmt(g.calories, 0)} kcal</small></div>
+        <div class="hero-stat-foot"><span>${calP}% of daily goal</span><span class="status-pill ${calP >= 100 ? 'over' : (calP >= 88 ? 'warn' : 'good')}">${calP >= 100 ? 'High' : (calP >= 88 ? 'Watch' : 'Good')}</span></div>
+      </div>
+      <div class="hero-stat-box">
+        <div class="hero-stat-head"><span class="stat-dot" style="background:var(--indigo);"></span>Protein &amp; Fiber</div>
+        <div class="hero-stat-num">${fmt(t.protein, 0)}g <small>· ${fmt(t.fiber, 0)}g fib</small></div>
+        <div class="hero-stat-foot"><span>${pfP}% combined</span><span class="status-pill ${pfP >= 85 ? 'good' : 'indigo'}">${pfP >= 100 ? 'Hit!' : 'Track'}</span></div>
+      </div>
+      <div class="hero-stat-box">
+        <div class="hero-stat-head"><span class="stat-dot" style="background:var(--sky);"></span>Hydration</div>
+        <div class="hero-stat-num">${fmt(t.waterMl, 0)} <small>/ ${fmt(g.waterMl, 0)} ml</small></div>
+        <div class="hero-stat-foot"><span>${waterP}% complete</span><span class="status-pill water">${waterP >= 100 ? 'Done' : 'Drink'}</span></div>
+      </div>
+      <div class="hero-stat-box">
+        <div class="hero-stat-head"><span class="stat-dot" style="background:${watchHigh > 0 ? 'var(--amber)' : 'var(--emerald)'};"></span>Limit Watch</div>
+        <div class="hero-stat-num">${watchHigh === 0 ? 'All Clear' : `${watchHigh} Alert${watchHigh > 1 ? 's' : ''}`}</div>
+        <div class="hero-stat-foot"><span>Sugar · Salt · Sat Fat</span><span class="status-pill ${watchHigh > 0 ? 'warn' : 'good'}">${watchHigh > 0 ? 'Check' : 'Good'}</span></div>
+      </div>
+    `;
+
+    // Smart nudges
+    const nudges = [];
+    if (t.count > 0) {
+      if (pct(t.protein, g.protein) >= 100) nudges.push({ cls: 'good', text: `Awesome! Daily protein goal hit (${fmt(t.protein, 0)}g / ${fmt(g.protein, 0)}g).` });
+      if (pct(t.fiber, g.fiber) >= 100) nudges.push({ cls: 'good', text: `Great job! Daily fiber goal reached (${fmt(t.fiber, 1)}g / ${fmt(g.fiber, 0)}g).` });
+      if (pct(t.sodium, g.sodium) >= 100) nudges.push({ cls: 'over', text: `Sodium is over your daily limit (${fmt(t.sodium, 0)} / ${fmt(g.sodium, 0)} mg). Consider low-salt options next.` });
+      else if (pct(t.sodium, g.sodium) >= 80) nudges.push({ cls: 'warn', text: `Sodium is at ${Math.round(pct(t.sodium, g.sodium))}% of your daily limit (${fmt(t.sodium, 0)} / ${fmt(g.sodium, 0)} mg).` });
+      if (pct(t.sugar, g.sugar) >= 100) nudges.push({ cls: 'over', text: `Sugar has exceeded your daily limit (${fmt(t.sugar, 1)}g / ${fmt(g.sugar, 0)}g).` });
+      else if (pct(t.sugar, g.sugar) >= 80) nudges.push({ cls: 'warn', text: `Sugar is approaching your daily limit (${fmt(t.sugar, 1)}g / ${fmt(g.sugar, 0)}g).` });
+      if (pct(t.satFat, g.satFat) >= 100) nudges.push({ cls: 'over', text: `Saturated fat is above your target (${fmt(t.satFat, 1)}g / ${fmt(g.satFat, 0)}g).` });
+      else if (pct(t.satFat, g.satFat) >= 80) nudges.push({ cls: 'warn', text: `Saturated fat is nearing your target (${fmt(t.satFat, 1)}g / ${fmt(g.satFat, 0)}g).` });
+    }
+    document.getElementById('nudges-slot').innerHTML = nudges.slice(0, 3).map(n => `
+      <div class="nudge ${n.cls}">
+        ${n.cls === 'good'
+          ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+          : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'}
+        <span>${esc(n.text)}</span>
+      </div>
+    `).join('');
+
+    // Graphic Nutrient Tiles (Sugar, Sodium, Fat, Sat Fat, Fiber, Protein, Carbs)
+    const tileOrder = ['sugar', 'sodium', 'fat', 'satFat', 'fiber', 'protein', 'carbs'];
+    document.getElementById('nutrient-tiles-slot').innerHTML = tileOrder.map(k => {
+      const m = NUTRIENT_META[k];
+      const val = t[k];
+      const goal = g[k];
+      const p = pct(val, goal);
+      const st = statusFor(k, val, goal);
+      return `
+        <div class="nut-tile">
+          <div class="nut-tile-top">
+            <div class="nut-tile-id">
+              <div class="nut-icon-box" style="background:${m.bg};color:${st.color};">${NUTRIENT_SVG[k]}</div>
+              <span class="nut-tile-label">${m.label}</span>
+            </div>
+            <span class="status-pill ${st.cls}">${st.label}</span>
+          </div>
+          <div class="nut-tile-mid">
+            <div>
+              <div class="nut-tile-val">${fmt(val, m.decimals)}<span style="font-size:0.78rem;font-weight:600;color:var(--text-muted);margin-left:2px;">${m.unit}</span></div>
+              <div class="nut-tile-goal">of ${fmt(goal, m.decimals)} ${m.unit}</div>
+            </div>
+            ${renderMiniRing(p, st.color)}
+          </div>
+          <div class="progress-track sm">
+            <div class="progress-fill" style="width:${Math.min(p, 100)}%;background:${st.color};"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('micro-strip-slot').innerHTML = `
+      <span>Cholesterol: <strong>${fmt(t.cholesterol, 0)}</strong> / ${fmt(g.cholesterol, 0)} mg (${Math.round(pct(t.cholesterol, g.cholesterol))}%)</span>
+      <span>Potassium: <strong>${fmt(t.potassium, 0)}</strong> / ${fmt(g.potassium, 0)} mg (${Math.round(pct(t.potassium, g.potassium))}%)</span>
+      <span>Items logged: <strong>${t.count}</strong></span>
+    `;
+
+    // Daily Vitamins Summary
+    let metCount = 0;
+    document.getElementById('vitamins-grid-slot').innerHTML = VITAMIN_KEYS.map(vk => {
+      const m = VITAMIN_META[vk];
+      const val = num(t[vk]);
+      const goal = num(g[vk] || m.dv);
+      const p = pct(val, goal);
+      if (p >= 100) metCount++;
+      const st = vitStatus(p);
+      return `
+        <div class="vit-item">
+          <div class="vit-top">
+            <span class="vit-name">${m.label}</span>
+            <span class="status-pill ${st.cls}" style="padding:2px 7px;font-size:0.68rem;">${Math.round(p)}% DV</span>
+          </div>
+          <div class="vit-val">
+            <span><strong>${fmt(val, m.decimals)}</strong> ${m.unit}</span>
+            <span style="font-size:0.72rem;color:var(--text-muted);">/ ${fmt(goal, m.decimals)}${m.unit}</span>
+          </div>
+          <div class="progress-track sm">
+            <div class="progress-fill" style="width:${Math.min(p, 100)}%;background:${st.color};"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('vitamins-met-pill').textContent = `${metCount} / 8 met`;
+    document.getElementById('vitamins-met-pill').className = 'status-pill ' + (metCount >= 5 ? 'good' : (metCount >= 2 ? 'indigo' : 'warn'));
+
+    // Hydration Wave Card
+    const glassSize = Math.max(50, num(g.glassSizeMl) || 250);
+    const goalGlasses = Math.max(1, Math.round(num(g.waterMl) / glassSize));
+    const filledGlasses = Math.floor(t.waterMl / glassSize);
+    const wPct = Math.min(100, Math.round(pct(t.waterMl, g.waterMl)));
+    document.getElementById('wave-fill-box').style.height = `${Math.max(4, wPct)}%`;
+    document.getElementById('wave-pct-text').textContent = `${wPct}%`;
+    document.getElementById('water-readout').innerHTML = `<strong>${fmt(t.waterMl, 0)} ml</strong> / ${fmt(g.waterMl, 0)} ml · ${filledGlasses} of ${goalGlasses} glasses`;
+
+    const maxRender = Math.min(Math.max(goalGlasses, filledGlasses), 12);
+    let glassesHtml = '';
+    for (let i = 1; i <= maxRender; i++) {
+      glassesHtml += `<button type="button" class="glass-btn ${i <= filledGlasses ? 'filled' : ''}" title="${i * glassSize} ml" aria-label="Set water to ${i} glasses" onclick="setWaterGlasses(${i})"></button>`;
+    }
+    document.getElementById('water-glasses-slot').innerHTML = glassesHtml;
+
+    // Meals
+    const log = getDayLog(d);
+    const yesterdayLog = state.logs[addDays(d, -1)];
+    document.getElementById('meals-count-label').textContent = `${t.count} logged · ${fmt(t.calories, 0)} kcal total`;
+
+    document.getElementById('meals-slot').innerHTML = MEALS.map(meal => {
+      const items = log.entries.filter(e => e.meal === meal);
+      const sub = sumEntries(items);
+      const hasYesterday = yesterdayLog && yesterdayLog.entries.some(e => e.meal === meal);
+
+      const carbCal = sub.carbs * 4, protCal = sub.protein * 4, fatCal = sub.fat * 9;
+      const macroCalTotal = carbCal + protCal + fatCal;
+      const cPct = macroCalTotal > 0 ? Math.round((carbCal / macroCalTotal) * 100) : 0;
+      const pPct = macroCalTotal > 0 ? Math.round((protCal / macroCalTotal) * 100) : 0;
+      const fPct = macroCalTotal > 0 ? Math.max(0, 100 - cPct - pPct) : 0;
+
+      return `
+        <div class="meal-card">
+          <div class="meal-header">
+            <div class="meal-header-top">
+              <div class="meal-title-group">
+                <div class="meal-icon-badge ${meal}" aria-hidden="true">${MEAL_SVG[meal]}</div>
+                <div>
+                  <h3 class="meal-name">${meal}</h3>
+                  <div class="meal-kcal-line">
+                    ${items.length === 0 ? 'Nothing logged yet' : `<strong>${fmt(sub.calories, 0)} kcal</strong> · ${items.length} item${items.length > 1 ? 's' : ''} · Sugar ${fmt(sub.sugar, 0)}g · Na ${fmt(sub.sodium, 0)}mg`}
+                  </div>
+                </div>
+              </div>
+              <div class="meal-actions">
+                ${hasYesterday ? `<button class="btn btn-secondary btn-sm" title="Copy ${meal} from previous day" onclick="copyMealFromYesterday('${meal}')">Copy prev</button>` : ''}
+                <button class="circle-add-btn" title="Add to ${meal}" aria-label="Add food to ${meal}" onclick="openQuickAdd('${meal}')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+            ${items.length > 0 ? `
+              <div class="stacked-macro-wrap">
+                <div class="stacked-macro-bar" title="Macro split: ${cPct}% Carbs, ${pPct}% Protein, ${fPct}% Fat">
+                  <div class="seg-carbs" style="width:${cPct}%;"></div>
+                  <div class="seg-protein" style="width:${pPct}%;"></div>
+                  <div class="seg-fat" style="width:${fPct}%;"></div>
+                </div>
+                <div class="stacked-macro-legend">
+                  <span><i class="dot" style="background:#38bdf8;"></i>Carbs ${fmt(sub.carbs, 0)}g (${cPct}%)</span>
+                  <span><i class="dot" style="background:#6366f1;"></i>Protein ${fmt(sub.protein, 0)}g (${pPct}%)</span>
+                  <span><i class="dot" style="background:#f59e0b;"></i>Fat ${fmt(sub.fat, 0)}g (${fPct}%)</span>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+          ${items.length === 0
+            ? `<div class="meal-empty">Tap <strong>+</strong> to add ${meal.toLowerCase()} for ${formatPrettyDate(d).toLowerCase()}.</div>`
+            : `<div>${items.map(renderEntryItem).join('')}</div>`
+          }
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderEntryItem(entry) {
+    const q = num(entry.qty);
+    const s = sumEntries([entry]);
+    const expanded = Boolean(state.expandedEntryIds[entry.id]);
+    const isFav = state.favorites.includes(entry.foodId);
+    const g = state.goals;
+
+    const tags = [
+      `<span class="mini-tag">P ${fmt(s.protein, 1)}g</span>`,
+      `<span class="mini-tag ${pct(s.sugar, g.sugar) >= 35 ? 'warn' : ''}">Sugar ${fmt(s.sugar, 1)}g</span>`,
+      `<span class="mini-tag ${pct(s.sodium, g.sodium) >= 35 ? 'warn' : ''}">Na ${fmt(s.sodium, 0)}mg</span>`,
+      s.fiber >= 3 ? `<span class="mini-tag good">Fiber ${fmt(s.fiber, 1)}g</span>` : `<span class="mini-tag">Fiber ${fmt(s.fiber, 1)}g</span>`
+    ].join('');
+
+    const detailBars = Object.keys(NUTRIENT_META).map(k => renderNutrientBar(k, s[k], g[k], 'sm')).join('');
+
+    return `
+      <div class="entry-item ${expanded ? 'expanded' : ''}" id="entry-${esc(entry.id)}">
+        <div class="entry-row" onclick="toggleEntryExpand('${esc(entry.id)}')">
+          <div class="entry-info">
+            <div class="entry-name-line">
+              <span class="entry-name">${esc(entry.name)}</span>
+              ${isFav ? '<span style="color:#f59e0b;font-size:0.88rem;" title="Favorite">★</span>' : ''}
+            </div>
+            <div class="entry-serving">${fmt(q, q % 1 === 0 ? 0 : 1)} × ${esc(entry.unit)}</div>
+            <div class="entry-tags">${tags}</div>
+          </div>
+          <div class="entry-right">
+            <div class="entry-kcal">${fmt(s.calories, 0)}<span>kcal</span></div>
+            <svg class="entry-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="entry-detail">
+          <div style="font-size:0.76rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px;">
+            Full Nutritional Breakdown (% of daily target)
+          </div>
+          <div class="detail-grid">${detailBars}</div>
+          <div class="vit-subhead"><span>Vitamins (% DV)</span><span>Scaled for ${fmt(q, q % 1 === 0 ? 0 : 1)} × serving</span></div>
+          <div class="vit-breakdown-grid">${renderVitaminMiniGrid(s)}</div>
+          <div class="detail-actions">
+            <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();openEditEntry('${esc(entry.id)}')">Edit serving</button>
+            <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();toggleFavorite('${esc(entry.foodId)}')">${isFav ? '★ Favorited' : '☆ Favorite'}</button>
+            <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();duplicateEntry('${esc(entry.id)}')">Duplicate</button>
+            <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation();repeatEntryToToday('${esc(entry.id)}')" style="${state.selectedDate === todayStr() ? 'display:none;' : ''}">Copy to Today</button>
+            <button class="btn btn-danger-soft btn-sm" style="margin-left:auto;" onclick="event.stopPropagation();deleteEntry('${esc(entry.id)}')">Delete</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function toggleEntryExpand(id) {
+    state.expandedEntryIds[id] = !state.expandedEntryIds[id];
+    const el = document.getElementById('entry-' + id);
+    if (el) el.classList.toggle('expanded', state.expandedEntryIds[id]);
+  }
+
+  // Water actions
+  function adjustWater(deltaGlasses) {
+    adjustWaterMl(deltaGlasses * Math.max(50, num(state.goals.glassSizeMl) || 250));
+  }
+  function adjustWaterMl(delta) {
+    const log = getDayLog(state.selectedDate);
+    log.waterMl = Math.max(0, Math.min(10000, num(log.waterMl) + delta));
+    saveState();
+    renderToday();
+  }
+  function setWaterGlasses(count) {
+    const glassSize = Math.max(50, num(state.goals.glassSizeMl) || 250);
+    const log = getDayLog(state.selectedDate);
+    const target = count * glassSize;
+    log.waterMl = log.waterMl === target ? Math.max(0, target - glassSize) : target;
+    saveState();
+    renderToday();
+  }
+
+  // Meal/Entry actions
+  function copyMealFromYesterday(meal) {
+    const yLog = state.logs[addDays(state.selectedDate, -1)];
+    if (!yLog) return;
+    const toCopy = yLog.entries.filter(e => e.meal === meal);
+    if (!toCopy.length) return;
+    const log = getDayLog(state.selectedDate);
+    for (const e of toCopy) log.entries.push({ ...JSON.parse(JSON.stringify(e)), id: uid() });
+    saveState();
+    renderToday();
+    showToast(`Copied ${toCopy.length} item${toCopy.length > 1 ? 's' : ''} to ${meal}.`);
+  }
+
+  function duplicateEntry(id) {
+    const log = getDayLog(state.selectedDate);
+    const found = log.entries.find(e => e.id === id);
+    if (!found) return;
+    log.entries.push({ ...JSON.parse(JSON.stringify(found)), id: uid() });
+    saveState();
+    renderToday();
+    showToast(`Duplicated ${found.name}.`);
+  }
+
+  function repeatEntryToToday(id) {
+    const found = getDayLog(state.selectedDate).entries.find(e => e.id === id);
+    if (!found) return;
+    getDayLog(todayStr()).entries.push({ ...JSON.parse(JSON.stringify(found)), id: uid() });
+    saveState();
+    showToast(`Copied ${found.name} to Today's ${found.meal}.`);
+  }
+
+  function deleteEntry(id) {
+    const log = getDayLog(state.selectedDate);
+    const idx = log.entries.findIndex(e => e.id === id);
+    if (idx === -1) return;
+    const [removed] = log.entries.splice(idx, 1);
+    undoBuffer = { date: state.selectedDate, entry: removed, index: idx };
+    saveState();
+    renderToday();
+    showToast(`Removed ${removed.name}.`, 'Undo', () => {
+      if (!undoBuffer) return;
+      getDayLog(undoBuffer.date).entries.splice(undoBuffer.index, 0, undoBuffer.entry);
+      undoBuffer = null;
+      saveState();
+      renderToday();
+    });
+  }
+
+  function toggleFavorite(foodId) {
+    const i = state.favorites.indexOf(foodId);
+    if (i >= 0) { state.favorites.splice(i, 1); showToast('Removed from favorites.'); }
+    else { state.favorites.push(foodId); showToast('Saved to favorites!'); }
+    saveState();
+    if (state.activeView === 'today') renderToday();
+    if (state.activeView === 'add') renderFoodCatalog();
+  }
+
+  // ADD FOOD VIEW
+  function renderAddView() {
+    document.getElementById('add-date-subtitle').textContent = `Logging to ${formatPrettyDate(state.selectedDate)} (${state.selectedDate})`;
+    document.getElementById('add-meal-pills').innerHTML = MEALS.map(m => `
+      <button type="button" class="chip ${state.addMealTarget === m ? 'active' : ''}" onclick="setAddMealTarget('${m}')">${m}</button>
+    `).join('');
+    document.getElementById('category-strip').innerHTML = CATEGORIES.map(cat => `
+      <button type="button" class="chip ${state.selectedCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">
+        ${cat === 'Favorites' ? '★ Favorites' : esc(cat)}
+      </button>
+    `).join('');
+    renderFoodCatalog();
+  }
+
+  function setAddMealTarget(meal) { state.addMealTarget = meal; renderAddView(); }
+  function setCategory(cat) { state.selectedCategory = cat; renderAddView(); }
+  function clearFoodSearch() {
+    const el = document.getElementById('food-search');
+    if (el) el.value = '';
+    state.selectedCategory = 'All';
+    renderAddView();
+  }
+
+  function renderFoodCatalog() {
+    const q = (document.getElementById('food-search')?.value || '').trim().toLowerCase();
+    const cat = state.selectedCategory;
+    let foods = getAllFoods();
+
+    if (cat === 'Favorites') foods = foods.filter(f => state.favorites.includes(f.id));
+    else if (cat === 'My Custom') foods = foods.filter(f => f.isCustom);
+    else if (cat !== 'All') foods = foods.filter(f => f.category === cat);
+
+    if (q) {
+      foods = foods.filter(f =>
+        f.name.toLowerCase().includes(q) ||
+        (f.category || '').toLowerCase().includes(q) ||
+        (f.unit || '').toLowerCase().includes(q)
+      );
+    }
+
+    document.getElementById('catalog-count').textContent = `${foods.length} food${foods.length === 1 ? '' : 's'} shown`;
+    const grid = document.getElementById('food-catalog-grid');
+    if (!foods.length) {
+      grid.innerHTML = `
+        <div class="card" style="grid-column:1/-1;text-align:center;padding:36px 20px;">
+          <div style="font-weight:800;font-size:1.05rem;margin-bottom:6px;">No matching foods found</div>
+          <p class="section-subtitle" style="margin-bottom:14px;">Try another search term or add your own custom food.</p>
+          <button class="btn btn-primary btn-sm" onclick="openCustomFoodModal()">+ Create Custom Food</button>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = foods.map(f => {
+      const isFav = state.favorites.includes(f.id);
+      return `
+        <div class="food-card">
+          <div>
+            <div class="food-card-top">
+              <div>
+                <h3 class="food-card-name">${esc(f.name)}</h3>
+                <div class="food-card-meta">${esc(f.category)}${f.isCustom ? ' · Custom' : ''} · ${esc(f.unit)}</div>
+              </div>
+              <button class="fav-btn ${isFav ? 'active' : ''}" title="${isFav ? 'Remove favorite' : 'Add favorite'}" aria-label="Toggle favorite" onclick="toggleFavorite('${esc(f.id)}')">
+                ${isFav ? '★' : '☆'}
+              </button>
+            </div>
+            <div class="food-card-pills" style="margin-top:9px;">
+              <span class="mini-tag">P ${fmt(f.protein, 1)}g</span>
+              <span class="mini-tag">C ${fmt(f.carbs, 1)}g</span>
+              <span class="mini-tag">Sugar ${fmt(f.sugar, 1)}g</span>
+              <span class="mini-tag">Fiber ${fmt(f.fiber, 1)}g</span>
+              <span class="mini-tag">Na ${fmt(f.sodium, 0)}mg</span>
+            </div>
+          </div>
+          <div class="food-card-bottom">
+            <div class="food-kcal">${fmt(f.calories, 0)} <small>kcal</small></div>
+            <div style="display:flex;gap:6px;">
+              ${f.isCustom ? `<button class="btn btn-danger-soft btn-sm" onclick="confirmDeleteCustom('${esc(f.id)}')">Delete</button>` : ''}
+              <button class="btn btn-soft btn-sm" onclick="openAddServingModal('${esc(f.id)}')">Preview &amp; Add</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function confirmDeleteCustom(foodId) {
+    const f = state.customFoods.find(x => x.id === foodId);
+    if (!f) return;
+    confirmAction('Delete custom food?', `Remove "${f.name}" from your personal food list? Existing logged entries stay intact.`, () => {
+      state.customFoods = state.customFoods.filter(x => x.id !== foodId);
+      state.favorites = state.favorites.filter(id => id !== foodId);
+      saveState();
+      renderFoodCatalog();
+      showToast('Custom food deleted.');
+    });
+  }
+
+  // SERVING ADJUSTER MODAL
+  function openAddServingModal(foodId) {
+    const food = getFoodById(foodId);
+    if (!food) return;
+    servingModalCtx = { mode: 'add', food };
+    document.getElementById('serving-modal-title').textContent = food.name;
+    document.getElementById('serving-modal-sub').textContent = `${food.category} · Base serving: ${food.unit}`;
+    document.getElementById('srv-qty').value = 1;
+    document.getElementById('srv-unit').value = food.unit;
+    document.getElementById('srv-meal').value = state.addMealTarget;
+    document.getElementById('serving-save-btn').textContent = 'Add to Log';
+    updateServingPreview();
+    openModal('serving-modal');
+  }
+
+  function openEditEntry(entryId) {
+    const entry = getDayLog(state.selectedDate).entries.find(e => e.id === entryId);
+    if (!entry) return;
+    servingModalCtx = { mode: 'edit', entry };
+    document.getElementById('serving-modal-title').textContent = 'Edit · ' + entry.name;
+    document.getElementById('serving-modal-sub').textContent = 'Adjust serving multiplier, unit label, or meal';
+    document.getElementById('srv-qty').value = entry.qty;
+    document.getElementById('srv-unit').value = entry.unit;
+    document.getElementById('srv-meal').value = entry.meal;
+    document.getElementById('serving-save-btn').textContent = 'Save Changes';
+    updateServingPreview();
+    openModal('serving-modal');
+  }
+
+  function nudgeQty(delta) {
+    const el = document.getElementById('srv-qty');
+    el.value = Math.max(0.1, Math.round((Number(el.value || 1) + delta) * 100) / 100);
+    updateServingPreview();
+  }
+  function setQtyPreset(val) { document.getElementById('srv-qty').value = val; updateServingPreview(); }
+
+  function updateServingPreview() {
+    if (!servingModalCtx) return;
+    const qty = Math.max(0.05, Number(document.getElementById('srv-qty').value) || 0);
+    const unit = document.getElementById('srv-unit').value.trim() || 'serving';
+    const base = servingModalCtx.mode === 'add' ? servingModalCtx.food : servingModalCtx.entry.base;
+
+    document.querySelectorAll('.qty-chip').forEach(btn => {
+      const m = parseFloat(btn.getAttribute('onclick').match(/([\d.]+)/)?.[1]);
+      btn.classList.toggle('active', Math.abs(m - qty) < 0.01);
+    });
+
+    const kcal = num(base.calories) * qty;
+    document.getElementById('preview-serving-text').textContent = `${fmt(qty, qty % 1 === 0 ? 0 : 2)} × ${unit}`;
+    document.getElementById('preview-kcal').textContent = fmt(kcal, 0);
+    document.getElementById('preview-kcal-pct').textContent = `${Math.round(pct(kcal, state.goals.calories))}% of daily goal`;
+    document.getElementById('serving-preview-grid').innerHTML = Object.keys(NUTRIENT_META).map(k =>
+      renderNutrientBar(k, num(base[k]) * qty, state.goals[k], 'sm')
+    ).join('');
+    const scaledVits = {};
+    VITAMIN_KEYS.forEach(vk => { scaledVits[vk] = num(base[vk]) * qty; });
+    document.getElementById('serving-preview-vitamins').innerHTML = renderVitaminMiniGrid(scaledVits);
+  }
+
+  function commitServingModal() {
+    if (!servingModalCtx) return;
+    const qty = Math.max(0.05, Number(document.getElementById('srv-qty').value) || 1);
+    const unit = document.getElementById('srv-unit').value.trim() || 'serving';
+    const meal = document.getElementById('srv-meal').value;
+
+    if (servingModalCtx.mode === 'add') {
+      const entry = makeEntry(servingModalCtx.food, meal, qty, unit);
+      getDayLog(state.selectedDate).entries.push(entry);
+      state.addMealTarget = meal;
+      saveState();
+      closeModal('serving-modal');
+      showToast(`Added ${entry.name} to ${meal}!`, 'View Home', () => switchView('today'));
+    } else {
+      const e = servingModalCtx.entry;
+      e.qty = qty; e.unit = unit; e.meal = meal;
+      saveState();
+      closeModal('serving-modal');
+      renderToday();
+      showToast(`Updated ${e.name}.`);
+    }
+    servingModalCtx = null;
+  }
+
+  // CUSTOM FOOD MODAL
+  function openCustomFoodModal() {
+    document.getElementById('custom-food-form').reset();
+    document.getElementById('cf-unit').value = '1 serving';
+    document.getElementById('cf-log-now').checked = true;
+    document.getElementById('cf-target-meal-label').textContent = state.addMealTarget;
+    openModal('custom-modal');
+  }
+
+  function saveCustomFood(e) {
+    e.preventDefault();
+    const name = document.getElementById('cf-name').value.trim();
+    if (!name) return;
+
+    const food = {
+      id: 'cust_' + Date.now().toString(36),
+      name,
+      category: document.getElementById('cf-category').value,
+      unit: document.getElementById('cf-unit').value.trim() || '1 serving',
+      isCustom: true,
+      calories: num(document.getElementById('cf-calories').value),
+      protein: num(document.getElementById('cf-protein').value),
+      carbs: num(document.getElementById('cf-carbs').value),
+      sugar: num(document.getElementById('cf-sugar').value),
+      fiber: num(document.getElementById('cf-fiber').value),
+      fat: num(document.getElementById('cf-fat').value),
+      satFat: num(document.getElementById('cf-satFat').value),
+      sodium: num(document.getElementById('cf-sodium').value),
+      cholesterol: num(document.getElementById('cf-cholesterol').value),
+      potassium: num(document.getElementById('cf-potassium').value),
+      vitA: num(document.getElementById('cf-vitA').value),
+      vitC: num(document.getElementById('cf-vitC').value),
+      vitD: num(document.getElementById('cf-vitD').value),
+      vitE: num(document.getElementById('cf-vitE').value),
+      vitK: num(document.getElementById('cf-vitK').value),
+      vitB6: num(document.getElementById('cf-vitB6').value),
+      vitB12: num(document.getElementById('cf-vitB12').value),
+      folate: num(document.getElementById('cf-folate').value)
+    };
+
+    state.customFoods.unshift(food);
+    const logNow = document.getElementById('cf-log-now').checked;
+    if (logNow) getDayLog(state.selectedDate).entries.push(makeEntry(food, state.addMealTarget, 1));
+    saveState();
+    closeModal('custom-modal');
+    renderFoodCatalog();
+    showToast(logNow ? `Saved & logged "${food.name}"!` : `Saved "${food.name}" to custom foods.`, logNow ? 'View Home' : null, logNow ? () => switchView('today') : null);
+  }
+
+  // TRENDS & HISTORY
+  function setTrendMetric(key) { state.trendMetric = key; renderHistory(); }
+  function setChartMode(mode) {
+    state.chartMode = mode === 'area' ? 'area' : 'bar';
+    saveState();
+    renderHistory();
+  }
+
+  function pointColor(val, targetVal, metric) {
+    if (val <= 0) return 'var(--track-bg)';
+    const p = pct(val, targetVal);
+    if (metric.type === 'water') return p >= 100 ? '#0284c7' : '#38bdf8';
+    if (metric.type === 'goal') return p >= 100 ? '#00a87e' : '#6366f1';
+    if (metric.type === 'limit' || metric.type === 'cap') {
+      if (p >= 100) return '#ef4444';
+      if (p >= 80) return '#f59e0b';
+      return '#00a87e';
+    }
+    return metric.color;
+  }
+
+  function renderHistory() {
+    document.getElementById('chart-mode-bar').classList.toggle('active', state.chartMode === 'bar');
+    document.getElementById('chart-mode-area').classList.toggle('active', state.chartMode === 'area');
+
+    const dates = [];
+    for (let i = 6; i >= 0; i--) dates.push(addDays(state.selectedDate, -i));
+    const days = dates.map(date => ({ date, ...getDayTotals(date) }));
+
+    document.getElementById('history-range-label').textContent = `${formatShortDate(dates[0])} – ${formatShortDate(dates[6])} (${dates[6]})`;
+    document.getElementById('history-metric-pills').innerHTML = TREND_METRICS.map(m => `
+      <button type="button" class="chip ${state.trendMetric === m.key ? 'active' : ''}" onclick="setTrendMetric('${m.key}')">${esc(m.label)}</button>
+    `).join('');
+
+    const metric = TREND_METRICS.find(m => m.key === state.trendMetric) || TREND_METRICS[0];
+    const targetVal = num(state.goals[metric.key]);
+    const loggedDays = days.filter(d => d.count > 0 || (metric.key === 'waterMl' && d.waterMl > 0));
+    const avgVal = loggedDays.length ? loggedDays.reduce((s, d) => s + num(d[metric.key]), 0) / loggedDays.length : 0;
+    const dec = ['kcal', 'mg', 'ml'].includes(metric.unit) ? 0 : 1;
+    const hitCount = (metric.type === 'goal' || metric.type === 'water')
+      ? loggedDays.filter(d => num(d[metric.key]) >= targetVal).length
+      : loggedDays.filter(d => num(d[metric.key]) <= targetVal).length;
+    const peakDay = loggedDays.reduce((best, d) => (!best || num(d[metric.key]) > num(best[metric.key]) ? d : best), null);
+
+    document.getElementById('history-kpis').innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">7-Day Average</div>
+        <div class="kpi-val">${fmt(avgVal, dec)} <span style="font-size:0.84rem;font-weight:600;color:var(--text-muted);">${metric.unit}</span></div>
+        <div class="kpi-sub">Goal: ${fmt(targetVal, dec)} ${metric.unit}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Days Logged</div>
+        <div class="kpi-val">${loggedDays.length}<span style="font-size:0.95rem;color:var(--text-muted);"> / 7</span></div>
+        <div class="kpi-sub">Active tracking days</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">${metric.type === 'goal' || metric.type === 'water' ? 'Goals Hit' : 'Within Limit'}</div>
+        <div class="kpi-val" style="color:var(--emerald);">${hitCount}<span style="font-size:0.95rem;color:var(--text-muted);"> / ${loggedDays.length || 0}</span></div>
+        <div class="kpi-sub">${metric.type === 'goal' || metric.type === 'water' ? 'Met target' : 'At or under limit'}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Peak Day</div>
+        <div class="kpi-val">${peakDay ? fmt(peakDay[metric.key], dec) : '0'} <span style="font-size:0.84rem;font-weight:600;color:var(--text-muted);">${metric.unit}</span></div>
+        <div class="kpi-sub">${peakDay ? formatShortDate(peakDay.date) : 'No entries'}</div>
+      </div>
+    `;
+
+    document.getElementById('trend-chart-title').textContent = `${metric.label} — Last 7 Days`;
+    document.getElementById('trend-chart-slot').innerHTML = state.chartMode === 'area'
+      ? buildAreaTrendSvg(days, metric, targetVal, dec)
+      : buildRoundedBarSvg(days, metric, targetVal, dec);
+
+    // Breakdown Table
+    document.getElementById('trend-table-slot').innerHTML = `
+      <table class="trend-table">
+        <thead>
+          <tr><th>Day</th><th>Calories</th><th>Protein</th><th>Carbs</th><th>Sugar</th><th>Fiber</th><th>Fat</th><th>Sat. Fat</th><th>Sodium</th><th>Water</th></tr>
+        </thead>
+        <tbody>
+          ${days.map(d => `
+            <tr class="${d.date === state.selectedDate ? 'selected-day-row' : ''}" onclick="jumpToDay('${d.date}')">
+              <td>${formatShortDate(d.date)}${d.date === todayStr() ? ' <span class="status-pill good" style="padding:1px 6px;font-size:0.68rem;">Today</span>' : ''}</td>
+              <td><strong>${fmt(d.calories, 0)}</strong></td>
+              <td>${fmt(d.protein, 0)}g</td>
+              <td>${fmt(d.carbs, 0)}g</td>
+              <td style="color:${pct(d.sugar, state.goals.sugar) >= 100 ? 'var(--coral)' : (pct(d.sugar, state.goals.sugar) >= 80 ? 'var(--amber)' : 'inherit')};">${fmt(d.sugar, 1)}g</td>
+              <td style="color:${pct(d.fiber, state.goals.fiber) >= 100 ? 'var(--emerald)' : 'inherit'};">${fmt(d.fiber, 1)}g</td>
+              <td>${fmt(d.fat, 1)}g</td>
+              <td style="color:${pct(d.satFat, state.goals.satFat) >= 100 ? 'var(--coral)' : 'inherit'};">${fmt(d.satFat, 1)}g</td>
+              <td style="color:${pct(d.sodium, state.goals.sodium) >= 100 ? 'var(--coral)' : (pct(d.sodium, state.goals.sodium) >= 80 ? 'var(--amber)' : 'inherit')};">${fmt(d.sodium, 0)}mg</td>
+              <td style="color:var(--sky);">${fmt(d.waterMl, 0)}ml</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  function showChartTooltip(evt, dateLabel, valStr, pctNum) {
+    const wrap = document.getElementById('trend-chart-wrap');
+    const tip = document.getElementById('chart-tooltip');
+    if (!wrap || !tip) return;
+    const rect = wrap.getBoundingClientRect();
+    const x = Math.max(70, Math.min(rect.width - 70, evt.clientX - rect.left + wrap.scrollLeft));
+    const y = Math.max(46, evt.clientY - rect.top);
+    tip.innerHTML = `<strong>${esc(dateLabel)}</strong><br>${esc(valStr)} · ${Math.round(pctNum)}% of goal`;
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y - 8}px`;
+    tip.classList.add('visible');
+  }
+
+  function hideChartTooltip() {
+    const tip = document.getElementById('chart-tooltip');
+    if (tip) tip.classList.remove('visible');
+  }
+
+  function buildRoundedBarSvg(days, metric, targetVal, dec) {
+    const W = 720, H = 264;
+    const padL = 56, padR = 26, padT = 30, padB = 42;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const maxData = Math.max(targetVal * 1.18, ...days.map(d => num(d[metric.key]) * 1.15), 10);
+    const yOf = val => padT + plotH - (Math.min(num(val), maxData) / maxData) * plotH;
+    const targetY = yOf(targetVal);
+
+    const grids = [0, 0.25, 0.5, 0.75, 1].map(f => {
+      const y = padT + plotH - f * plotH;
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-width="1"/>
+              <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-muted)">${fmt(maxData * f, 0)}</text>`;
+    }).join('');
+
+    const slotW = plotW / days.length;
+    const barW = Math.min(44, slotW * 0.52);
+
+    const bars = days.map((d, i) => {
+      const val = num(d[metric.key]);
+      const x = padL + i * slotW + (slotW - barW) / 2;
+      const y = yOf(val);
+      const h = Math.max(val > 0 ? 8 : 3, padT + plotH - y);
+      const cx = x + barW / 2;
+      const color = pointColor(val, targetVal, metric);
+      const isSelected = d.date === state.selectedDate;
+      const labelTxt = `${fmt(val, dec)} ${metric.unit}`;
+      return `
+        <g class="chart-hit"
+          onmouseenter="showChartTooltip(event, '${esc(formatPrettyDate(d.date))}', '${esc(labelTxt)}', ${pct(val, targetVal)})"
+          onmousemove="showChartTooltip(event, '${esc(formatPrettyDate(d.date))}', '${esc(labelTxt)}', ${pct(val, targetVal)})"
+          onmouseleave="hideChartTooltip()"
+          onclick="jumpToDay('${d.date}')">
+          ${isSelected ? `<rect x="${x - 8}" y="${padT - 8}" width="${barW + 16}" height="${plotH + 14}" rx="14" fill="var(--emerald-soft)" opacity="0.7"/>` : ''}
+          <rect class="bar-shape" x="${x}" y="${y}" width="${barW}" height="${h}" rx="${Math.min(12, barW / 2)}" fill="${color}"/>
+          ${val > 0 ? `<text x="${cx}" y="${Math.max(padT + 10, y - 7)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">${fmt(val, dec)}</text>` : ''}
+          <text x="${cx}" y="${H - 16}" text-anchor="middle" font-size="11.5" font-weight="${isSelected ? '800' : '600'}" fill="${isSelected ? 'var(--emerald)' : 'var(--text-secondary)'}">${formatShortDate(d.date)}</text>
+        </g>
+      `;
+    }).join('');
+
+    return `
+      <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(metric.label)} bar chart">
+        ${grids}
+        ${bars}
+        <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="var(--emerald)" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.85"/>
+        <rect x="${W - padR - 102}" y="${Math.max(4, targetY - 22)}" width="102" height="19" rx="9" fill="var(--emerald-soft)"/>
+        <text x="${W - padR - 51}" y="${Math.max(17, targetY - 9)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--emerald)">Goal ${fmt(targetVal, dec)}${metric.unit}</text>
+      </svg>
+    `;
+  }
+
+  function buildAreaTrendSvg(days, metric, targetVal, dec) {
+    const W = 720, H = 264;
+    const padL = 56, padR = 26, padT = 30, padB = 42;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const maxData = Math.max(targetVal * 1.18, ...days.map(d => num(d[metric.key]) * 1.15), 10);
+    const yOf = val => padT + plotH - (Math.min(num(val), maxData) / maxData) * plotH;
+    const xOf = i => padL + (i / (days.length - 1)) * plotW;
+    const targetY = yOf(targetVal);
+
+    const pts = days.map((d, i) => ({ x: xOf(i), y: yOf(d[metric.key]), val: num(d[metric.key]), d }));
+    // Smooth cubic bezier path
+    let lineD = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i], p1 = pts[i + 1];
+      const cx = (p0.x + p1.x) / 2;
+      lineD += ` C ${cx} ${p0.y}, ${cx} ${p1.y}, ${p1.x} ${p1.y}`;
+    }
+    const areaD = `${lineD} L ${pts[pts.length - 1].x} ${padT + plotH} L ${pts[0].x} ${padT + plotH} Z`;
+    const gradColor = metric.color || '#00a87e';
+
+    const grids = [0, 0.25, 0.5, 0.75, 1].map(f => {
+      const y = padT + plotH - f * plotH;
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-width="1"/>
+              <text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-muted)">${fmt(maxData * f, 0)}</text>`;
+    }).join('');
+
+    const dots = pts.map(pt => {
+      const color = pointColor(pt.val, targetVal, metric);
+      const isSelected = pt.d.date === state.selectedDate;
+      const labelTxt = `${fmt(pt.val, dec)} ${metric.unit}`;
+      return `
+        <g class="chart-hit"
+          onmouseenter="showChartTooltip(event, '${esc(formatPrettyDate(pt.d.date))}', '${esc(labelTxt)}', ${pct(pt.val, targetVal)})"
+          onmousemove="showChartTooltip(event, '${esc(formatPrettyDate(pt.d.date))}', '${esc(labelTxt)}', ${pct(pt.val, targetVal)})"
+          onmouseleave="hideChartTooltip()"
+          onclick="jumpToDay('${pt.d.date}')">
+          ${isSelected ? `<circle cx="${pt.x}" cy="${pt.y}" r="11" fill="${color}" opacity="0.22"/>` : ''}
+          <circle cx="${pt.x}" cy="${pt.y}" r="${isSelected ? 6.5 : 5}" fill="${color}" stroke="var(--surface)" stroke-width="2.5"/>
+          <text x="${pt.x}" y="${Math.max(padT + 10, pt.y - 12)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">${pt.val > 0 ? fmt(pt.val, dec) : ''}</text>
+          <text x="${pt.x}" y="${H - 16}" text-anchor="middle" font-size="11.5" font-weight="${isSelected ? '800' : '600'}" fill="${isSelected ? 'var(--emerald)' : 'var(--text-secondary)'}">${formatShortDate(pt.d.date)}</text>
+        </g>
+      `;
+    }).join('');
+
+    return `
+      <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(metric.label)} trend area chart">
+        <defs>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${gradColor}" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="${gradColor}" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        ${grids}
+        <path d="${areaD}" fill="url(#areaGrad)"/>
+        <path d="${lineD}" fill="none" stroke="${gradColor}" stroke-width="3" stroke-linecap="round"/>
+        <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="var(--emerald)" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.85"/>
+        <rect x="${W - padR - 102}" y="${Math.max(4, targetY - 22)}" width="102" height="19" rx="9" fill="var(--emerald-soft)"/>
+        <text x="${W - padR - 51}" y="${Math.max(17, targetY - 9)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--emerald)">Goal ${fmt(targetVal, dec)}${metric.unit}</text>
+        ${dots}
+      </svg>
+    `;
+  }
+
+  function jumpToDay(dateStr) { state.selectedDate = dateStr; switchView('today'); }
+
+  // GOALS VIEW
+  function renderGoals() {
+    applyTheme(state.theme);
+    document.getElementById('preset-grid').innerHTML = Object.entries(GOAL_PRESETS).map(([key, p]) => `
+      <button type="button" class="preset-card" onclick="applyPreset('${key}')">
+        <strong>${esc(p.label)}</strong>
+        <span>${esc(p.desc)}</span>
+      </button>
+    `).join('');
+
+    const fields = [
+      { key: 'calories', label: 'Daily Calories', unit: 'kcal', step: 10, max: 8000 },
+      { key: 'protein', label: 'Protein Goal', unit: 'g', step: 1, max: 400 },
+      { key: 'carbs', label: 'Carbs Target', unit: 'g', step: 1, max: 800 },
+      { key: 'sugar', label: 'Sugar Limit', unit: 'g', step: 1, max: 300 },
+      { key: 'fiber', label: 'Fiber Goal', unit: 'g', step: 1, max: 120 },
+      { key: 'fat', label: 'Total Fat Target', unit: 'g', step: 1, max: 300 },
+      { key: 'satFat', label: 'Saturated Fat Limit', unit: 'g', step: 1, max: 120 },
+      { key: 'sodium', label: 'Sodium / Salt Limit', unit: 'mg', step: 50, max: 8000 },
+      { key: 'cholesterol', label: 'Cholesterol Limit', unit: 'mg', step: 10, max: 1000 },
+      { key: 'potassium', label: 'Potassium Goal', unit: 'mg', step: 50, max: 8000 },
+      { key: 'waterMl', label: 'Water Goal', unit: 'ml', step: 50, max: 8000 },
+      { key: 'glassSizeMl', label: 'Glass Size', unit: 'ml', step: 25, max: 1000 }
+    ];
+
+    document.getElementById('goals-form-fields').innerHTML = fields.map(f => `
+      <div class="field">
+        <label for="goal-${f.key}">${f.label} <small>${f.unit}</small></label>
+        <input type="number" id="goal-${f.key}" class="input" min="1" max="${f.max}" step="${f.step}" value="${num(state.goals[f.key])}" required>
+      </div>
+    `).join('');
+    document.getElementById('goals-vitamin-fields').innerHTML = VITAMIN_KEYS.map(vk => {
+      const m = VITAMIN_META[vk];
+      const step = m.decimals === 2 ? '0.1' : (m.decimals === 1 ? '0.5' : '1');
+      return `
+        <div class="field">
+          <label for="goal-${vk}">${m.label} <small>${m.unit}</small></label>
+          <input type="number" id="goal-${vk}" class="input" min="0.1" max="50000" step="${step}" value="${num(state.goals[vk] || m.dv)}" required>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function applyPreset(key) {
+    const preset = GOAL_PRESETS[key]; if (!preset) return;
+    state.goals = { ...preset.values, ...DEFAULT_VIT_GOALS };
+    saveState();
+    renderGoals();
+    showToast(`Applied "${preset.label}" goals.`);
+  }
+
+  function saveGoals(e) {
+    e.preventDefault();
+    for (const k of [...Object.keys(GOAL_PRESETS.balanced.values), ...VITAMIN_KEYS]) {
+      const el = document.getElementById('goal-' + k);
+      if (el) state.goals[k] = Math.max(1, num(el.value));
+    }
+    saveState();
+    showToast('Daily goals saved!');
+    renderAll();
+  }
+
+  // Data Management
+  function exportData() {
+    try {
+      const blob = new Blob([JSON.stringify({
+        exportedAt: new Date().toISOString(),
+        goals: state.goals, customFoods: state.customFoods,
+        favorites: state.favorites, logs: state.logs, theme: state.theme
+      }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `nourishlog-backup-${todayStr()}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported as JSON.');
+    } catch (err) { showToast('Could not export backup.'); }
+  }
+
+  function importData(e) {
+    const file = e.target.files?.[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (!parsed || typeof parsed !== 'object' || !parsed.logs) { showToast('Invalid backup file format.'); return; }
+        state.goals = { ...GOAL_PRESETS.balanced.values, ...(parsed.goals || {}) };
+        state.customFoods = Array.isArray(parsed.customFoods) ? parsed.customFoods : [];
+        state.favorites = Array.isArray(parsed.favorites) ? parsed.favorites : [];
+        state.logs = parsed.logs;
+        if (parsed.theme) applyTheme(parsed.theme);
+        state.isSampleSeeded = false;
+        saveState();
+        renderAll();
+        showToast('Backup imported successfully!');
+      } catch (err) { showToast('Could not read JSON backup.'); }
+      finally { e.target.value = ''; }
+    };
+    reader.readAsText(file);
+  }
+
+  function clearLogsOnly() {
+    state.logs = {}; state.isSampleSeeded = false; state.expandedEntryIds = {};
+    saveState(); renderAll(); showToast('All food logs cleared.');
+  }
+
+  function resetEverything() {
+    state.logs = {}; state.customFoods = []; state.favorites = [];
+    state.goals = { ...GOAL_PRESETS.balanced.values, ...DEFAULT_VIT_GOALS };
+    state.theme = 'light'; state.chartMode = 'bar';
+    state.isSampleSeeded = false; state.sampleBannerDismissed = false; state.expandedEntryIds = {};
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    applyTheme('light');
+    renderAll();
+    showToast('App reset to clean defaults.');
+  }
+
+  function renderAll() {
+    if (state.activeView === 'today') renderToday();
+    else if (state.activeView === 'add') renderAddView();
+    else if (state.activeView === 'history') renderHistory();
+    else if (state.activeView === 'goals') renderGoals();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(bd => {
+    bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
+  });
+
+
+  // =========================================================================
+  // PWA Support (Dynamic Manifest Blob, Safe SW Helper, Exportable Files)
+  // =========================================================================
+  const PWA_ICON_DATA_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300a87e'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='30' stroke-linecap='round' stroke-linejoin='round' transform='translate(88 88) scale(14)'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/g%3E%3C/svg%3E";
+  let deferredInstallPrompt = null;
+
+  function buildManifestObject() {
+    return {
+      name: 'NourishLog',
+      short_name: 'NourishLog',
+      description: 'Offline-ready daily food, macro, vitamin, and hydration tracker.',
+      start_url: '.',
+      scope: '.',
+      display: 'standalone',
+      orientation: 'portrait-primary',
+      background_color: '#f1f3f6',
+      theme_color: '#00a87e',
+      icons: [
+        { src: PWA_ICON_DATA_URI, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+        { src: PWA_ICON_DATA_URI, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+      ]
+    };
+  }
+
+  function buildServiceWorkerSource() {
+    return [
+      "const CACHE_NAME = 'nourishlog-pwa-v1';",
+      "const ASSETS = ['./', './index.html', './manifest.json'];",
+      "self.addEventListener('install', event => {",
+      "  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));",
+      "});",
+      "self.addEventListener('activate', event => {",
+      "  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));",
+      "});",
+      "self.addEventListener('fetch', event => {",
+      "  if (event.request.method !== 'GET') return;",
+      "  event.respondWith(",
+      "    caches.match(event.request).then(cached => cached || fetch(event.request).then(resp => {",
+      "      if (resp && resp.status === 200 && resp.type === 'basic') {",
+      "        const clone = resp.clone();",
+      "        caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));",
+      "      }",
+      "      return resp;",
+      "    }).catch(() => caches.match('./index.html')))",
+      "  );",
+      "});"
+    ].join('\n');
+  }
+
+  function initPwa() {
+    try {
+      const link = document.getElementById('pwa-manifest-link');
+      if (link && !link.getAttribute('href')) {
+        const blob = new Blob([JSON.stringify(buildManifestObject(), null, 2)], { type: 'application/manifest+json' });
+        link.setAttribute('href', URL.createObjectURL(blob));
+      }
+    } catch (err) {}
+
+    try {
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const btn = document.getElementById('pwa-install-btn');
+        if (btn) btn.style.display = 'inline-flex';
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        const btn = document.getElementById('pwa-install-btn');
+        if (btn) btn.style.display = 'none';
+        showToast('NourishLog installed!');
+      });
+    } catch (err) {}
+
+    // Safe Service Worker registration (HTTPS only, skipped in sandboxed iframes)
+    try {
+      if ('serviceWorker' in navigator && location.protocol === 'https:' && window.self === window.top) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    } catch (err) {}
+  }
+
+  function promptPwaInstall() {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.finally(() => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('pwa-install-btn');
+      if (btn) btn.style.display = 'none';
+    });
+  }
+
+  function downloadTextFile(filename, content, mimeType) {
+    try {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Downloaded ${filename}`);
+    } catch (err) {
+      showToast(`Could not download ${filename}`);
+    }
+  }
+
+  function downloadManifestJson() {
+    downloadTextFile('manifest.json', JSON.stringify(buildManifestObject(), null, 2), 'application/manifest+json');
+  }
+
+  function downloadServiceWorkerJs() {
+    downloadTextFile('sw.js', buildServiceWorkerSource(), 'application/javascript');
+  }
+
+  function downloadPwaIndexHtml() {
+    try {
+      let docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      docHtml = docHtml.replace(/<link rel="manifest" id="pwa-manifest-link"[^>]*>/, '<link rel="manifest" id="pwa-manifest-link" href="./manifest.json">');
+      downloadTextFile('index.html', docHtml, 'text/html');
+    } catch (err) {
+      showToast('Could not export index.html');
+    }
+  }
+
+  Object.assign(window, {
+    switchView, openQuickAdd, setSelectedDate, shiftDate, jumpToToday, toggleTheme,
+    dismissSampleBanner, adjustWater, adjustWaterMl, setWaterGlasses,
+    copyMealFromYesterday, toggleEntryExpand, duplicateEntry, repeatEntryToToday, deleteEntry, toggleFavorite,
+    setAddMealTarget, setCategory, clearFoodSearch, renderFoodCatalog,
+    openAddServingModal, openEditEntry, nudgeQty, setQtyPreset, updateServingPreview, commitServingModal,
+    openCustomFoodModal, saveCustomFood, confirmDeleteCustom,
+    setTrendMetric, setChartMode, showChartTooltip, hideChartTooltip, jumpToDay,
+    applyPreset, saveGoals, exportData, importData, loadSampleWeek, clearLogsOnly, resetEverything,
+    confirmAction, closeModal, promptPwaInstall, downloadManifestJson, downloadServiceWorkerJs, downloadPwaIndexHtml
+  });
+
+  const hasSaved = loadState();
+  if (!hasSaved) {
+    state.logs = buildSampleLogs();
+    state.isSampleSeeded = true;
+    saveState();
+  }
+  applyTheme(state.theme);
+  initPwa();
+  renderToday();
+})();
+</script>
+</body>
+</html>
