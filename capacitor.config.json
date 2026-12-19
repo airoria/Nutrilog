@@ -1,0 +1,8 @@
+{
+  "appId": "com.nourishlog.app",
+  "appName": "NourishLog",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  }
+}
